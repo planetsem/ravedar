@@ -17,14 +17,12 @@ export default function TabLayout() {
         tabBarActiveTintColor: accent.a,
         tabBarInactiveTintColor: colors.dim,
         sceneStyle: { backgroundColor: accent.bg },
-        tabBarStyle: { backgroundColor: accent.bg, borderTopColor: colors.border, height: 88, paddingTop: 8 },
+        tabBarStyle: { backgroundColor: accent.bg, borderTopColor: colors.border, height: 72, paddingTop: 6, paddingBottom: 10 },
         tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11 },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Discover', tabBarIcon: icon('flash', 'flash-outline') }} />
+      <Tabs.Screen name="index" options={{ title: 'Nearby', tabBarIcon: icon('location', 'location-outline') }} />
       <Tabs.Screen name="map" options={{ title: 'Map', tabBarIcon: icon('map', 'map-outline') }} />
-      <Tabs.Screen name="favorites" options={{ title: 'Favourites', tabBarIcon: icon('heart', 'heart-outline') }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: icon('person', 'person-outline') }} />
     </Tabs>
   );
 }

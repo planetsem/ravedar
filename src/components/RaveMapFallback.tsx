@@ -37,7 +37,7 @@ export function RaveMapFallback({ events }: { events: RaveEvent[] }) {
               <View style={[styles.pin, { backgroundColor: a, borderColor: b }]} />
             </Pressable>
             {sel === e.id && (
-              <Pressable onPress={() => router.push(`/event/${e.id}`)} style={styles.label}>
+              <Pressable onPress={() => router.push(`/event/${encodeURIComponent(e.id)}`)} style={styles.label}>
                 <Txt weight="bold" size={13}>{e.title}</Txt>
                 <Txt size={11} color={colors.muted}>{fmtDate(e.starts_at)} · {e.venue}, {e.city}</Txt>
                 <Txt weight="medium" size={11} color={colors.cyan}>View rave →</Txt>

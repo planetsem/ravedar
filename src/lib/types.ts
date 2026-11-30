@@ -15,27 +15,16 @@ export const GENRES = [
 
 export type Genre = (typeof GENRES)[number] | 'Other';
 
-export const CITIES = [
-  'Amsterdam',
-  'Rotterdam',
-  'Utrecht',
-  'The Hague',
-  'Eindhoven',
-  'Nijmegen',
-  'Groningen',
-  'Tilburg',
-  'Arnhem',
-  'Hilversum',
-] as const;
-
-export type Source = 'ticketmaster' | 'website' | 'organizer' | 'admin' | 'demo';
+export type Source = 'ticketmaster' | 'website' | 'demo';
 
 export interface RaveEvent {
   id: string;
   title: string;
   starts_at: string; // ISO
   ends_at?: string | null;
+  doors_at?: string | null;
   venue: string;
+  address?: string | null;
   city: string;
   lat?: number | null;
   lng?: number | null;
@@ -44,8 +33,7 @@ export interface RaveEvent {
   image_url?: string | null; // main flyer
   images?: string[] | null; // extra photos/flyers
   ticket_url?: string | null;
-  presale_at?: string | null; // ISO: when the presale opens
-  presale_url?: string | null;
+  presale_at?: string | null; // when ticket sales open (if in the future)
   price_from?: number | null;
   min_age?: number | null;
   organizer?: string | null;
@@ -54,9 +42,12 @@ export interface RaveEvent {
   source_url?: string | null;
 }
 
+export type Coords = { lat: number; lng: number };
+
 export interface Filters {
   genres: Genre[];
-  city: string | null;
+  /** Max distance in km; null = all of the Netherlands */
+  radiusKm: number | null;
+  sort: 'distance' | 'date';
   when: 'all' | 'tonight' | 'weekend' | 'month';
-  query: string;
 }

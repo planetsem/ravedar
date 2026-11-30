@@ -1,64 +1,42 @@
+import { TICKETMASTER_KEY, WEBSITES } from '../config/sources';
 import { demoEvents } from './demo';
-import { supabase } from './supabase';
+import { distanceKm, type UserLocation } from './location';
+import { fetchTicketmaster } from './sources/ticketmaster';
+import { fetchWebsites } from './sources/websites';
 import type { Filters, RaveEvent } from './types';
 
-const COLUMNS =
-  'id,title,starts_at,ends_at,venue,city,lat,lng,genres,lineup,image_url,images,ticket_url,presale_at,presale_url,price_from,min_age,organizer,description,source,source_url';
+/** True when no real source is configured and the app shows sample raves. */
+export const isDemo = !TICKETMASTER_KEY && WEBSITES.length === 0;
 
+/** Fetches raves from all sources straight from the internet. */
 export async function fetchEvents(): Promise<RaveEvent[]> {
-  if (!supabase) return [...demoEvents].sort(byDate);
-  const since = new Date(Date.now() - 12 * 3_600_000).toISOString();
-  const { data, error } = await supabase
-    .from('events')
-    .select(COLUMNS)
-    .eq('status', 'published')
-    .gte('starts_at', since)
-    .order('starts_at', { ascending: true })
-    .limit(500);
-  if (error) throw error;
-  return (data ?? []) as RaveEvent[];
-}
+  if (isDemo) return [...demoEvents];
 
-export async function fetchEvent(id: string): Promise<RaveEvent | null> {
-  if (!supabase) return demoEvents.find((e) => e.id === id) ?? null;
-  const { data, error } = await supabase.from('events').select(COLUMNS).eq('id', id).maybeSingle();
-  if (error) throw error;
-  return data as RaveEvent | null;
-}
+  const [tm, web] = await Promise.allSettled([
+    TICKETMASTER_KEY ? fetchTicketmaster(TICKETMASTER_KEY) : Promise.resolve([]),
+    WEBSITES.length ? fetchWebsites(WEBSITES) : Promise.resolve([]),
+  ]);
+  if (tm.status === 'rejected' && (web.status === 'rejected' || !WEBSITES.length)) throw tm.reason;
 
-export type Submission = {
-  title: string;
-  starts_at: string;
-  venue: string;
-  city: string;
-  genres: string[];
-  lineup: string[];
-  ticket_url?: string;
-  presale_at?: string;
-  image_url?: string;
-  images?: string[];
-  organizer?: string;
-  contact_email: string;
-  description?: string;
-};
+  const all = [...(tm.status === 'fulfilled' ? tm.value : []), ...(web.status === 'fulfilled' ? web.value : [])];
 
-/** Organisers submit a rave; it only goes live after approval. */
-export async function submitEvent(s: Submission): Promise<void> {
-  if (!supabase) {
-    await new Promise((r) => setTimeout(r, 600));
-    return;
-  }
-  const { error } = await supabase.from('event_submissions').insert(s);
-  if (error) throw error;
+  // Same party from two sources → keep one (same title, same day)
+  const seen = new Set<string>();
+  return all.filter((e) => {
+    const key = `${e.title.toLowerCase().replace(/[^a-z0-9]/g, '')}|${e.starts_at.slice(0, 10)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 /** All images of a rave, main flyer first, without duplicates. */
 export const galleryOf = (e: RaveEvent): string[] =>
   [...new Set([e.image_url, ...(e.images ?? [])].filter((u): u is string => !!u))];
 
-const byDate = (a: RaveEvent, b: RaveEvent) => a.starts_at.localeCompare(b.starts_at);
+export type Listed = RaveEvent & { distance: number | null };
 
-export function applyFilters(events: RaveEvent[], f: Filters): RaveEvent[] {
+export function applyFilters(events: RaveEvent[], f: Filters, loc: UserLocation | null): Listed[] {
   const now = new Date();
   const startOfToday = new Date(now);
   startOfToday.setHours(0, 0, 0, 0);
@@ -70,21 +48,27 @@ export function applyFilters(events: RaveEvent[], f: Filters): RaveEvent[] {
   const fri = new Date(startOfToday.getTime() + toFri * 86_400_000 + 12 * 3_600_000);
   const mon = new Date(fri.getTime() + 3 * 86_400_000 - 4 * 3_600_000);
 
-  const q = f.query.trim().toLowerCase();
+  const list = events
+    .map((e) => ({
+      ...e,
+      distance: loc && e.lat != null && e.lng != null ? distanceKm(loc, { lat: e.lat, lng: e.lng }) : null,
+    }))
+    .filter((e) => {
+      const t = new Date(e.starts_at);
+      if (t.getTime() < now.getTime() - 12 * 3_600_000) return false; // already over
+      if (f.when === 'tonight' && t >= endOf(1)) return false;
+      if (f.when === 'weekend' && !(t >= fri && t < mon)) return false;
+      if (f.when === 'month' && t >= endOf(31)) return false;
+      if (f.genres.length && !e.genres.some((g) => f.genres.includes(g))) return false;
+      if (loc && f.radiusKm != null && (e.distance == null || e.distance > f.radiusKm)) return false;
+      return true;
+    });
 
-  return events.filter((e) => {
-    const t = new Date(e.starts_at);
-    if (f.when === 'tonight' && !(t < endOf(1) && t >= new Date(now.getTime() - 12 * 3_600_000))) return false;
-    if (f.when === 'weekend' && !(t >= fri && t < mon)) return false;
-    if (f.when === 'month' && t >= endOf(31)) return false;
-    if (f.city && e.city !== f.city) return false;
-    if (f.genres.length && !e.genres.some((g) => f.genres.includes(g))) return false;
-    if (q) {
-      const hay = [e.title, e.venue, e.city, e.organizer ?? '', ...e.lineup].join(' ').toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  return list.sort((a, b) =>
+    f.sort === 'distance' && loc
+      ? (a.distance ?? 9999) - (b.distance ?? 9999) || a.starts_at.localeCompare(b.starts_at)
+      : a.starts_at.localeCompare(b.starts_at),
+  );
 }
 
 const dateFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -94,19 +78,15 @@ const longFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeri
 export const fmtDate = (iso: string) => dateFmt.format(new Date(iso));
 export const fmtTime = (iso: string) => timeFmt.format(new Date(iso));
 export const fmtLong = (iso: string) => longFmt.format(new Date(iso));
-export const fmtPrice = (n?: number | null) =>
-  n == null ? null : `from €${n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)}`;
+export const fmtPrice = (n?: number | null) => (n == null ? null : `from €${n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)}`);
 
-export function presaleState(e: RaveEvent): 'none' | 'soon' | 'open' {
-  if (!e.presale_at) return 'none';
-  return new Date(e.presale_at).getTime() > Date.now() ? 'soon' : 'open';
-}
-
-export function countdown(iso: string): string {
-  const ms = new Date(iso).getTime() - Date.now();
-  if (ms <= 0) return 'now';
-  const h = Math.floor(ms / 3_600_000);
-  if (h < 1) return `${Math.max(1, Math.floor(ms / 60_000))} min`;
-  if (h < 48) return `${h} ${h === 1 ? 'hour' : 'hours'}`;
-  return `${Math.floor(h / 24)} days`;
+/** "Tonight", "Tomorrow", or the date. */
+export function relativeDay(iso: string): string {
+  const d = new Date(iso);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diff = Math.floor((new Date(d).setHours(0, 0, 0, 0) - today.getTime()) / 86_400_000);
+  if (diff <= 0) return 'Tonight';
+  if (diff === 1) return 'Tomorrow';
+  return fmtDate(iso);
 }

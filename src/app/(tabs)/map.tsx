@@ -18,9 +18,9 @@ const WHEN: { key: Filters['when']; label: string }[] = [
 
 export default function MapScreen() {
   const insets = useSafeAreaInsets();
-  const { events, filters, setFilters } = useApp();
+  const { events, filters, setFilters, location } = useApp();
   const accent = useAccent();
-  const shown = useMemo(() => applyFilters(events, { ...filters, query: '' }), [events, filters]);
+  const shown = useMemo(() => applyFilters(events, filters, location), [events, filters, location]);
 
   return (
     <View style={{ flex: 1, backgroundColor: accent.bg }}>
@@ -28,7 +28,7 @@ export default function MapScreen() {
       <View style={[styles.overlay, { paddingTop: insets.top + 8 }]} pointerEvents="box-none">
         <View style={[styles.titleBox, { borderColor: accent.a + '55' }]}>
           <Txt weight="bold" size={22}>Raves on the map</Txt>
-          <Txt size={12} color={colors.muted}>{shown.length} parties · filters from Discover apply here too</Txt>
+          <Txt size={12} color={colors.muted}>{shown.length} parties · filters from Nearby apply here too</Txt>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 10 }}>
           {WHEN.map((w) => (

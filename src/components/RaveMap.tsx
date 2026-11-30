@@ -49,7 +49,7 @@ function NativeMap({ events }: { events: RaveEvent[] }) {
         return (
           <Marker key={e.id} coordinate={{ latitude: e.lat!, longitude: e.lng! }} tracksViewChanges={false}>
             <View style={[styles.pin, { borderColor: b, backgroundColor: a }]} />
-            <Callout onPress={() => router.push(`/event/${e.id}`)} tooltip>
+            <Callout onPress={() => router.push(`/event/${encodeURIComponent(e.id)}`)} tooltip>
               <View style={styles.callout}>
                 <Txt weight="bold" size={15}>{e.title}</Txt>
                 <Txt size={12} color={colors.muted}>{fmtDate(e.starts_at)} · {e.venue}</Txt>

@@ -1,116 +1,97 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 import { useMemo } from 'react';
-import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AccentGlow } from '../../components/AccentGlow';
 import { EventCard } from '../../components/EventCard';
-import { Flyer } from '../../components/Flyer';
-import { Chip, Empty, SectionTitle, Txt } from '../../components/ui';
-import { applyFilters, countdown, presaleState } from '../../lib/api';
+import { Chip, Empty, Txt } from '../../components/ui';
 import { useAccent } from '../../lib/accent';
+import { applyFilters, isDemo } from '../../lib/api';
 import { useApp } from '../../lib/store';
-import { isLive } from '../../lib/supabase';
-import { colors, fonts, radius } from '../../lib/theme';
-import { CITIES, GENRES, type Filters } from '../../lib/types';
+import { colors, radius } from '../../lib/theme';
+import { GENRES, type Filters } from '../../lib/types';
+
+const RADIUS: { km: number | null; label: string }[] = [
+  { km: 10, label: '10 km' },
+  { km: 25, label: '25 km' },
+  { km: 50, label: '50 km' },
+  { km: 100, label: '100 km' },
+  { km: null, label: 'All NL' },
+];
 
 const WHEN: { key: Filters['when']; label: string }[] = [
-  { key: 'all', label: 'All' },
+  { key: 'all', label: 'Any time' },
   { key: 'tonight', label: 'Tonight' },
   { key: 'weekend', label: 'This weekend' },
   { key: 'month', label: '30 days' },
 ];
 
-export default function Feed() {
+export default function Nearby() {
   const insets = useSafeAreaInsets();
-  const { events, loading, refresh, filters, setFilters, error } = useApp();
   const accent = useAccent();
-
-  const shown = useMemo(() => applyFilters(events, filters), [events, filters]);
-  const presales = useMemo(
-    () =>
-      events
-        .filter((e) => presaleState(e) === 'soon' && (!filters.genres.length || e.genres.some((g) => filters.genres.includes(g))))
-        .sort((a, b) => a.presale_at!.localeCompare(b.presale_at!)),
-    [events, filters.genres],
-  );
+  const { events, loading, refresh, error, filters, setFilters, location, locationState, retryLocation } = useApp();
+  const shown = useMemo(() => applyFilters(events, filters, location), [events, filters, location]);
 
   const toggleGenre = (g: (typeof GENRES)[number]) =>
     setFilters({ ...filters, genres: filters.genres.includes(g) ? filters.genres.filter((x) => x !== g) : [...filters.genres, g] });
 
   const header = (
     <View>
-      <View style={styles.top}>
-        <View>
-          <Txt weight="bold" size={30} style={styles.logo}>RAVE<Txt weight="bold" size={30} color={accent.a}>DAR</Txt></Txt>
-          <Txt size={13} color={accent.label === 'RAVEDAR' ? colors.muted : accent.a}>
-            {accent.label === 'RAVEDAR' ? 'Every rave in the Netherlands. Every genre.' : `${accent.label} mode · all ${accent.label.toLowerCase()} raves in NL`}
+      <Txt weight="bold" size={30} style={{ letterSpacing: -1 }}>
+        RAVE<Txt weight="bold" size={30} color={accent.a}>DAR</Txt>
+      </Txt>
+
+      {/* Where am I */}
+      <Pressable onPress={locationState === 'denied' ? retryLocation : undefined} style={[styles.where, { borderColor: accent.a + '44' }]}>
+        <Ionicons name={location ? 'navigate' : 'navigate-outline'} size={18} color={accent.a} />
+        <View style={{ flex: 1 }}>
+          <Txt weight="bold" size={15}>
+            {location ? `Raves near ${location.label}` : locationState === 'pending' ? 'Finding your location…' : 'Location is off'}
+          </Txt>
+          <Txt size={12} color={colors.muted}>
+            {location ? 'Sorted by distance from you' : locationState === 'denied' ? 'Tap to allow location and see raves near you' : 'Showing all raves in the Netherlands'}
           </Txt>
         </View>
-        <Pressable onPress={() => router.push('/submit')} style={[styles.addBtn, { borderColor: accent.a + '66' }]} accessibilityLabel="Submit a rave">
-          <Ionicons name="add" size={24} color={accent.a} />
-        </Pressable>
-      </View>
+      </Pressable>
 
-      {!isLive && (
+      {isDemo && (
         <View style={styles.demo}>
           <Ionicons name="flask-outline" size={14} color={colors.lime} />
-          <Txt size={12} color={colors.lime}>Demo mode: sample raves. Connect Supabase for real data.</Txt>
+          <Txt size={12} color={colors.lime} style={{ flex: 1 }}>Sample raves. Add a Ticketmaster key to load real raves (see README).</Txt>
         </View>
       )}
 
-      <View style={styles.search}>
-        <Ionicons name="search" size={18} color={colors.muted} />
-        <TextInput
-          value={filters.query}
-          onChangeText={(query) => setFilters({ ...filters, query })}
-          placeholder="Search rave, DJ, club or city"
-          placeholderTextColor={colors.dim}
-          style={styles.input}
-          returnKeyType="search"
-        />
-        {!!filters.query && (
-          <Pressable onPress={() => setFilters({ ...filters, query: '' })} hitSlop={10}>
-            <Ionicons name="close-circle" size={18} color={colors.muted} />
-          </Pressable>
-        )}
-      </View>
+      {location && (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+          {RADIUS.map((r) => (
+            <Chip key={r.label} label={r.label} icon={r.km ? 'radio-button-on-outline' : 'globe-outline'} active={filters.radiusKm === r.km} onPress={() => setFilters({ ...filters, radiusKm: r.km })} />
+          ))}
+        </ScrollView>
+      )}
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+        {GENRES.map((g) => (
+          <Chip key={g} label={g} genre={g} active={filters.genres.includes(g)} onPress={() => toggleGenre(g)} />
+        ))}
+      </ScrollView>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
         {WHEN.map((w) => (
           <Chip key={w.key} label={w.label} active={filters.when === w.key} onPress={() => setFilters({ ...filters, when: w.key })} />
         ))}
       </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-        {GENRES.map((g) => (
-          <Chip key={g} label={g} genre={g} active={filters.genres.includes(g)} onPress={() => toggleGenre(g)} />
-        ))}
-      </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-        <Chip label="All of NL" icon="globe-outline" active={!filters.city} onPress={() => setFilters({ ...filters, city: null })} />
-        {CITIES.map((c) => (
-          <Chip key={c} label={c} active={filters.city === c} onPress={() => setFilters({ ...filters, city: filters.city === c ? null : c })} />
-        ))}
-      </ScrollView>
 
-      {presales.length > 0 && !filters.query && (
-        <View style={{ marginTop: 18 }}>
-          <SectionTitle right={<Ionicons name="flash" size={18} color={colors.lime} />}>Presales coming up</SectionTitle>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingRight: 20 }}>
-            {presales.map((e) => (
-              <Pressable key={e.id} onPress={() => router.push(`/event/${e.id}`)} style={styles.presale}>
-                <Flyer event={e} style={StyleSheet.absoluteFill} />
-                <View style={styles.presaleTimer}>
-                  <Txt weight="bold" size={11} color={colors.bg}>OPENS IN {countdown(e.presale_at!).toUpperCase()}</Txt>
-                </View>
+      <View style={styles.listHead}>
+        <Txt weight="bold" size={20}>{shown.length} {shown.length === 1 ? 'rave' : 'raves'}</Txt>
+        {location && (
+          <View style={styles.sort}>
+            {(['distance', 'date'] as const).map((s) => (
+              <Pressable key={s} onPress={() => setFilters({ ...filters, sort: s })} style={[styles.sortBtn, filters.sort === s && { backgroundColor: accent.a + '26' }]}>
+                <Txt weight="medium" size={13} color={filters.sort === s ? accent.a : colors.muted}>{s === 'distance' ? 'Nearest' : 'Soonest'}</Txt>
               </Pressable>
             ))}
-          </ScrollView>
-        </View>
-      )}
-
-      <View style={{ marginTop: 22 }}>
-        <SectionTitle right={<Txt size={13} color={colors.muted}>{shown.length} raves</Txt>}>Upcoming raves</SectionTitle>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -125,27 +106,23 @@ export default function Feed() {
         ListHeaderComponent={header}
         ListEmptyComponent={
           loading ? undefined : error ? (
-            <Empty icon="cloud-offline-outline" title="Could not load raves" body={error} />
+            <Empty icon="cloud-offline-outline" title="Could not load raves" body={`${error}. Pull down to try again.`} />
           ) : (
-            <Empty icon="moon-outline" title="No raves found" body="Try another genre, city or time period." />
+            <Empty icon="moon-outline" title="No raves found" body="Try a bigger distance, another genre or another time." />
           )
         }
-        contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 40 }}
-        refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={accent.a} />}
-        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 32 }}
+        refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={accent.a} colors={[accent.a]} />}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
-  logo: { letterSpacing: -1 },
-  addBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
-  demo: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12, padding: 10, borderRadius: radius.sm, backgroundColor: colors.lime + '14', borderWidth: 1, borderColor: colors.lime + '33' },
-  search: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 48, paddingHorizontal: 14, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
-  input: { flex: 1, color: colors.text, fontFamily: fonts.regular, fontSize: 15, height: '100%' },
+  where: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14, padding: 14, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1 },
+  demo: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, padding: 10, borderRadius: radius.sm, backgroundColor: colors.lime + '14', borderWidth: 1, borderColor: colors.lime + '33' },
   chips: { gap: 8, paddingTop: 12, paddingRight: 20 },
-  presale: { width: 240, height: 150, borderRadius: radius.md, overflow: 'hidden', borderWidth: 1, borderColor: colors.lime + '55' },
-  presaleTimer: { position: 'absolute', top: 10, left: 10, backgroundColor: colors.lime, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999 },
+  listHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 22, marginBottom: 12 },
+  sort: { flexDirection: 'row', gap: 4, padding: 3, borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  sortBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },
 });

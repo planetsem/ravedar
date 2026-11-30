@@ -6,14 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "ios": {
-      "supportsTablet": false,
-      "bundleIdentifier": "nl.student4tech.ravedar",
-      "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "RAVEDAR shows raves near you on the map.",
-        "ITSAppUsesNonExemptEncryption": false
-      }
-    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#07060B",
@@ -25,8 +17,7 @@
       "package": "nl.student4tech.ravedar",
       "permissions": [
         "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION",
-        "POST_NOTIFICATIONS"
+        "ACCESS_FINE_LOCATION"
       ]
     },
     "web": {
@@ -39,12 +30,6 @@
       "expo-image",
       "expo-font",
       [
-        "expo-notifications",
-        {
-          "color": "#FF2BD6"
-        }
-      ],
-      [
         "expo-location",
         {
           "locationWhenInUsePermission": "RAVEDAR shows raves near you on the map."
@@ -55,6 +40,10 @@
     "backgroundColor": "#07060B",
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "platforms": [
+      "android",
+      "web"
+    ]
   }
 }
