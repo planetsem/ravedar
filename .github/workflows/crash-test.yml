@@ -46,10 +46,11 @@ jobs:
             adb shell pidof nl.student4tech.ravedar && echo "APP_STILL_RUNNING" || echo "APP_NOT_RUNNING"
             mkdir -p shots
             adb exec-out screencap -p > shots/1-nearby.png
-            W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
-            adb shell input tap $((W*3/4)) $((H-60))
-            sleep 15
+            adb shell wm size
+            adb shell am start -a android.intent.action.VIEW -d "ravedar://map" nl.student4tech.ravedar
+            sleep 20
             adb exec-out screencap -p > shots/2-map.png
+            W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
             adb shell input tap $((W/2)) $((H/2))
             sleep 3
             adb exec-out screencap -p > shots/3-map-tap.png
