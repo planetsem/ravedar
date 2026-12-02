@@ -1,69 +1,120 @@
-import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { useRef } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
-import MapView, { Callout, Marker, PROVIDER_DEFAULT } from 'react-native-maps';
-import { fmtDate } from '../lib/api';
+import { useEffect, useMemo, useRef, useState, type ComponentType, type Ref } from 'react';
+import { StyleSheet, View } from 'react-native';
+import WebView, { type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
+
+// The package's class typings don't line up with React 19's JSX types; same component, explicit props.
+const Web = WebView as unknown as ComponentType<WebViewProps & { ref?: Ref<WebView> }>;
+import { fmtDate, fmtTime } from '../lib/api';
+import { useApp } from '../lib/store';
 import { colors, pairFor } from '../lib/theme';
 import type { RaveEvent } from '../lib/types';
-import { RaveMapFallback } from './RaveMapFallback';
-import { Txt } from './ui';
 
-// Google Maps crashes on Android without an API key; in that case we show our own map.
-const hasAndroidMapsKey = Constants.expoConfig?.extra?.hasAndroidMapsKey === true;
+/**
+ * Real map without a Google key: Leaflet + OpenStreetMap data with CARTO's dark tiles,
+ * inside a WebView. Tapping "View rave" in a pin's popup opens the rave page.
+ */
+type Pin = { id: string; lat: number; lng: number; title: string; when: string; where: string; a: string; b: string };
 
-const NL = { latitude: 52.15, longitude: 5.3, latitudeDelta: 3.4, longitudeDelta: 3.4 };
-
-/** Dark map style (Google Maps on Android). On iOS we use Apple Maps in dark mode. */
-const darkStyle = [
-  { elementType: 'geometry', stylers: [{ color: '#0d0b14' }] },
-  { elementType: 'labels.text.fill', stylers: [{ color: '#8a84a3' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#07060b' }] },
-  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#1c1928' }] },
-  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#05040a' }] },
-  { featureType: 'poi', stylers: [{ visibility: 'off' }] },
-];
+const html = `<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html,body,#map{margin:0;height:100%;background:${colors.bg}}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:${colors.surface2};color:${colors.text};border:1px solid #2a2638}
+  .leaflet-popup-content{margin:10px 12px;font:13px/1.35 system-ui,sans-serif}
+  .t{font-weight:700;font-size:15px;margin-bottom:2px}
+  .m{color:#8a84a3;font-size:12px}
+  .go{display:inline-block;margin-top:6px;color:${colors.cyan};font-weight:600}
+  .leaflet-control-attribution{background:rgba(7,6,11,.7)!important;color:#8a84a3}
+  .leaflet-control-attribution a{color:#b9b3d1}
+  .leaflet-bar a{background:${colors.surface2};color:${colors.text};border-color:#2a2638}
+</style></head><body><div id="map"></div><script>
+  var map = L.map('map', { zoomControl: false, attributionControl: true }).setView([52.15, 5.3], 7);
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd', maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  var layer = L.layerGroup().addTo(map), me = null, fitted = false;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  window.setPins = function(pins, user){
+    layer.clearLayers();
+    // Several raves at one venue: spread them a little so every pin can be tapped
+    var seen = {};
+    pins.forEach(function(p){
+      var k = p.lat.toFixed(4)+','+p.lng.toFixed(4), n = seen[k] = (seen[k]||0)+1;
+      var lat = p.lat + (n>1 ? Math.sin(n)*0.0006*n : 0), lng = p.lng + (n>1 ? Math.cos(n)*0.0009*n : 0);
+      L.circleMarker([lat,lng], { radius: 9, color: p.b, weight: 3, fillColor: p.a, fillOpacity: 1 })
+        .bindPopup('<div class="t">'+esc(p.title)+'</div><div class="m">'+esc(p.when)+'</div><div class="m">'+esc(p.where)+'</div><a class="go" href="#" data-id="'+esc(p.id)+'">View rave &rarr;</a>', { autoPanPaddingTopLeft: [20, 190] })
+        .addTo(layer);
+    });
+    if (user) {
+      if (me) me.remove();
+      me = L.circleMarker([user.lat,user.lng], { radius: 7, color: '#fff', weight: 3, fillColor: '#3aa0ff', fillOpacity: 1 }).addTo(map).bindPopup('You are here');
+    }
+    if (!fitted) {
+      fitted = true;
+      if (user) map.setView([user.lat,user.lng], 10);
+      else if (pins.length) map.fitBounds(pins.map(function(p){return [p.lat,p.lng]}), { padding: [40,40], maxZoom: 12 });
+    }
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a.go');
+    if (a) { e.preventDefault(); window.ReactNativeWebView.postMessage(a.getAttribute('data-id')); }
+  });
+  window.ReactNativeWebView.postMessage('__ready__');
+</script></body></html>`;
 
 export function RaveMap({ events }: { events: RaveEvent[] }) {
-  if (Platform.OS === 'android' && !hasAndroidMapsKey) return <RaveMapFallback events={events} />;
-  return <NativeMap events={events} />;
-}
+  const ref = useRef<WebView>(null);
+  const [ready, setReady] = useState(false);
+  const { location } = useApp();
 
-function NativeMap({ events }: { events: RaveEvent[] }) {
-  const ref = useRef<MapView>(null);
-  const pins = events.filter((e) => e.lat != null && e.lng != null);
+  const pins = useMemo<Pin[]>(
+    () =>
+      events
+        .filter((e) => e.lat != null && e.lng != null)
+        .map((e) => {
+          const [a, b] = pairFor(e.genres[0]);
+          return {
+            id: e.id,
+            lat: e.lat!,
+            lng: e.lng!,
+            title: e.title,
+            when: `${fmtDate(e.starts_at)} · ${fmtTime(e.starts_at)}`,
+            where: [e.venue, e.city].filter(Boolean).join(', '),
+            a,
+            b,
+          };
+        }),
+    [events],
+  );
+
+  useEffect(() => {
+    if (!ready) return;
+    const user = location ? { lat: location.lat, lng: location.lng } : null;
+    ref.current?.injectJavaScript(`window.setPins(${JSON.stringify(pins)}, ${JSON.stringify(user)}); true;`);
+  }, [ready, pins, location]);
+
+  const onMessage = (e: WebViewMessageEvent) => {
+    const msg = e.nativeEvent.data;
+    if (msg === '__ready__') setReady(true);
+    else router.push(`/event/${encodeURIComponent(msg)}`);
+  };
 
   return (
-    <MapView
-      ref={ref}
-      style={StyleSheet.absoluteFill}
-      provider={PROVIDER_DEFAULT}
-      initialRegion={NL}
-      customMapStyle={darkStyle}
-      userInterfaceStyle="dark"
-      showsUserLocation
-      showsMyLocationButton
-    >
-      {pins.map((e) => {
-        const [a, b] = pairFor(e.genres[0]);
-        return (
-          <Marker key={e.id} coordinate={{ latitude: e.lat!, longitude: e.lng! }} tracksViewChanges={false}>
-            <View style={[styles.pin, { borderColor: b, backgroundColor: a }]} />
-            <Callout onPress={() => router.push(`/event/${encodeURIComponent(e.id)}`)} tooltip>
-              <View style={styles.callout}>
-                <Txt weight="bold" size={15}>{e.title}</Txt>
-                <Txt size={12} color={colors.muted}>{fmtDate(e.starts_at)} · {e.venue}</Txt>
-                <Txt weight="medium" size={12} color={colors.cyan}>View rave →</Txt>
-              </View>
-            </Callout>
-          </Marker>
-        );
-      })}
-    </MapView>
+    <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]}>
+      <Web
+        ref={ref}
+        source={{ html, baseUrl: 'https://ravedar.local/' }}
+        originWhitelist={['*']}
+        onMessage={onMessage}
+        style={{ flex: 1, backgroundColor: colors.bg }}
+        setSupportMultipleWindows={false}
+        overScrollMode="never"
+      />
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  pin: { width: 22, height: 22, borderRadius: 11, borderWidth: 3 },
-  callout: { backgroundColor: colors.surface2, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, minWidth: 200, gap: 2 },
-});

@@ -30,7 +30,6 @@ Not used: Instagram, Resident Advisor and Partyflock. They have no open API and 
 
 1. In this repo: **Settings → Secrets and variables → Actions → New repository secret**
    - `EXPO_PUBLIC_TICKETMASTER_KEY` (optional) = your Ticketmaster Consumer Key
-   - `GOOGLE_MAPS_API_KEY` (optional) = real Google map; without it the app shows its own neon map
 2. **Actions → Android APK → Run workflow** (also runs on every push to `main`).
 3. When it's done (~15 min): **Releases → RAVEDAR.apk**, or always the newest:
    `https://github.com/planetsem/ravedar/releases/latest/download/RAVEDAR.apk`

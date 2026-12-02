@@ -1,63 +1,314 @@
 {
-  "_comment": "Agenda pages the scraper reads (checked with Actions → Probe rave sites). It takes the schema.org Event data (JSON-LD) the sites publish for Google. danceOnly = venue that also has concerts, keep only club nights/raves. follow = open the event pages the agenda links to. venue/address/city = used when the site's event data has no address.",
+  "_comment": "Agenda pages the scraper reads (check new ones with Actions → Probe rave sites). It takes the schema.org Event data (JSON-LD) the sites publish for Google. filter: strict = venue that also hosts concerts, keep only clear raves/club nights; light = dance agenda, only drop obvious concerts. follow = open the event pages the agenda links to. venue/address/city = used when the event data has no address. defaultGenre = genre when none is detected. localTime = site writes local time but labels it UTC.",
   "sources": [
+    {
+      "name": "BASIS Utrecht",
+      "url": "https://clubbasis.nl/",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Now&Wow",
+      "url": "https://www.technoairlines.com/club/now-and-wow-rotterdam",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Maassilo",
+      "url": "https://www.technoairlines.com/club/maassilo-rotterdam",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Amsterdam",
+      "url": "https://www.technoairlines.com/events/amsterdam",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Rotterdam",
+      "url": "https://www.technoairlines.com/events/rotterdam",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Utrecht",
+      "url": "https://www.technoairlines.com/events/utrecht",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Eindhoven",
+      "url": "https://www.technoairlines.com/events/eindhoven",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Den Haag",
+      "url": "https://www.technoairlines.com/events/the-hague",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Den Haag 2",
+      "url": "https://www.technoairlines.com/events/den-haag",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Groningen",
+      "url": "https://www.technoairlines.com/events/groningen",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Nijmegen",
+      "url": "https://www.technoairlines.com/events/nijmegen",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Tilburg",
+      "url": "https://www.technoairlines.com/events/tilburg",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Arnhem",
+      "url": "https://www.technoairlines.com/events/arnhem",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Haarlem",
+      "url": "https://www.technoairlines.com/events/haarlem",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Breda",
+      "url": "https://www.technoairlines.com/events/breda",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Maastricht",
+      "url": "https://www.technoairlines.com/events/maastricht",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Leiden",
+      "url": "https://www.technoairlines.com/events/leiden",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Techno Airlines – Zwolle",
+      "url": "https://www.technoairlines.com/events/zwolle",
+      "filter": "light",
+      "defaultGenre": "Techno"
+    },
+    {
+      "name": "Festivalfans – agenda",
+      "url": "https://festivalfans.nl/agenda/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Amsterdam",
+      "url": "https://festivalfans.nl/stad/amsterdam/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Rotterdam",
+      "url": "https://festivalfans.nl/stad/rotterdam/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Utrecht",
+      "url": "https://festivalfans.nl/stad/utrecht/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Eindhoven",
+      "url": "https://festivalfans.nl/stad/eindhoven/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Den Haag",
+      "url": "https://festivalfans.nl/stad/den-haag/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Groningen",
+      "url": "https://festivalfans.nl/stad/groningen/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Nijmegen",
+      "url": "https://festivalfans.nl/stad/nijmegen/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Tilburg",
+      "url": "https://festivalfans.nl/stad/tilburg/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Arnhem",
+      "url": "https://festivalfans.nl/stad/arnhem/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Breda",
+      "url": "https://festivalfans.nl/stad/breda/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Maastricht",
+      "url": "https://festivalfans.nl/stad/maastricht/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Zwolle",
+      "url": "https://festivalfans.nl/stad/zwolle/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Biddinghuizen",
+      "url": "https://festivalfans.nl/stad/biddinghuizen/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Hilversum",
+      "url": "https://festivalfans.nl/stad/hilversum/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – Amersfoort",
+      "url": "https://festivalfans.nl/stad/amersfoort/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – hardstyle",
+      "url": "https://festivalfans.nl/events/hardstyle/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – hardcore",
+      "url": "https://festivalfans.nl/events/hardcore/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – techno",
+      "url": "https://festivalfans.nl/events/techno/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – house",
+      "url": "https://festivalfans.nl/events/house/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – drum and bass",
+      "url": "https://festivalfans.nl/events/drum-and-bass/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – trance",
+      "url": "https://festivalfans.nl/events/trance/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – uptempo",
+      "url": "https://festivalfans.nl/events/uptempo/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – nieuwjaar",
+      "url": "https://festivalfans.nl/events/nieuwjaar/",
+      "filter": "light",
+      "localTime": true
+    },
     {
       "name": "Paradiso",
       "url": "https://www.paradiso.nl/en/program",
-      "danceOnly": true,
       "follow": true,
       "maxPages": 120,
       "venue": "Paradiso",
       "address": "Weteringschans 6-8",
-      "city": "Amsterdam"
+      "city": "Amsterdam",
+      "filter": "strict"
     },
     {
       "name": "Doornroosje",
       "url": "https://www.doornroosje.nl/agenda/",
-      "danceOnly": true,
       "follow": true,
       "maxPages": 150,
       "venue": "Doornroosje",
       "address": "Groenestraat 90",
-      "city": "Nijmegen"
+      "city": "Nijmegen",
+      "filter": "strict"
     },
     {
       "name": "Effenaar",
       "url": "https://www.effenaar.nl/agenda",
-      "danceOnly": true,
       "follow": true,
       "maxPages": 130,
       "venue": "Effenaar",
       "address": "Dommelstraat 2",
-      "city": "Eindhoven"
+      "city": "Eindhoven",
+      "filter": "strict"
     },
     {
       "name": "BIRD Rotterdam",
       "url": "https://bird-rotterdam.nl/",
-      "danceOnly": true,
       "follow": true,
       "venue": "BIRD",
       "address": "Raampoortstraat 24",
-      "city": "Rotterdam"
+      "city": "Rotterdam",
+      "filter": "strict"
     },
     {
       "name": "Gigant",
       "url": "https://www.gigant.nl/programma/",
-      "danceOnly": true,
       "follow": true,
       "maxPages": 80,
       "venue": "Gigant",
       "address": "Nieuwstraat 377",
-      "city": "Apeldoorn"
+      "city": "Apeldoorn",
+      "filter": "strict"
     },
     {
       "name": "Metropool",
       "url": "https://metropool.nl/agenda",
-      "danceOnly": true,
       "follow": true,
       "venue": "Metropool",
       "address": "Weth. Kieftstraat 1",
-      "city": "Hengelo"
+      "city": "Hengelo",
+      "filter": "strict"
     }
   ]
 }

@@ -16,7 +16,13 @@ import type { RaveEvent } from '../src/lib/types';
 type Source = {
   name: string;
   url: string;
-  danceOnly?: boolean;
+  /** strict = venue that also hosts concerts: keep only clear raves/club nights.
+   *  light = dance agenda: only drop obvious concerts/shows. */
+  filter?: 'strict' | 'light';
+  /** Genre to use when none can be detected (e.g. a techno-only site) */
+  defaultGenre?: string;
+  /** The site writes Dutch local time but labels it UTC ("+00:00"); treat it as local time */
+  localTime?: boolean;
   follow?: boolean;
   maxPages?: number;
   /** Used when the site's event data has no (full) address */
@@ -49,7 +55,12 @@ function clean(e: RaveEvent) {
   e.venue = decode(e.venue);
   e.city = decode(e.city);
   if (e.address) e.address = decode(e.address);
-  if (e.description) e.description = decode(e.description.replace(/<[^>]+>/g, ' ')).replace(/\s+\n/g, '\n').trim();
+  if (e.description)
+    e.description = decode(decode(e.description).replace(/<a [^>]*class="read-more"[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, ' '))
+      .replace(/\\n/g, '\n')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\s*\n\s*/g, '\n')
+      .trim();
   if (e.organizer) e.organizer = decode(e.organizer);
   e.lineup = e.lineup.map(decode);
 }
@@ -73,7 +84,8 @@ async function get(url: string): Promise<{ html: string; url: string }> {
 }
 
 /** "2026-12-02T20:30:00" without a time zone means Dutch local time. */
-function withNlZone(d: unknown): unknown {
+function withNlZone(d: unknown, forceLocal = false): unknown {
+  if (forceLocal && typeof d === 'string') d = d.replace(/(Z|[+-]\d{2}:?\d{2})$/, '');
   if (typeof d !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(d) || /(Z|[+-]\d{2}:?\d{2})$/.test(d)) return d;
   const base = d.slice(0, 19);
   const asUtc = new Date(`${base}Z`);
@@ -110,7 +122,8 @@ async function scrapeSource(src: Source): Promise<{ events: RaveEvent[]; report:
   const events: RaveEvent[] = [];
   const take = (html: string, pageUrl: string) => {
     for (const raw of extractJsonLdEvents(html)) {
-      const fixed = { url: pageUrl, ...raw, startDate: withNlZone(raw.startDate), endDate: withNlZone(raw.endDate), doorTime: withNlZone(raw.doorTime) };
+      const lt = !!src.localTime;
+      const fixed = { url: pageUrl, ...raw, startDate: withNlZone(raw.startDate, lt), endDate: withNlZone(raw.endDate, lt), doorTime: withNlZone(raw.doorTime, lt) };
       const e = mapJsonLdEvent(fixed, site);
       if (!e) continue;
       clean(e);
@@ -122,7 +135,9 @@ async function scrapeSource(src: Source): Promise<{ events: RaveEvent[]; report:
         e.lat = e.lng = null;
       }
       e.organizer = e.organizer === src.name ? src.venue ?? src.name : e.organizer;
-      if (src.danceOnly && !isRave(e)) continue;
+      if (e.genres.includes('Other') && src.defaultGenre) e.genres = [src.defaultGenre as RaveEvent['genres'][number]];
+      if (src.filter === 'strict' && !isRave(e)) continue;
+      if (src.filter === 'light' && NOT_RAVE.test(e.title)) continue;
       events.push(e);
     }
   };
@@ -157,7 +172,7 @@ let geoCalls = 0;
 async function geocode(q: string): Promise<[number, number] | null> {
   const key = q.toLowerCase().trim();
   if (key in geocache) return geocache[key];
-  if (geoCalls >= 150) return null; // keep each run short; the rest gets done next run
+  if (geoCalls >= 300) return null; // keep each run short; the rest gets done next run
   geoCalls++;
   await sleep(1100);
   try {
