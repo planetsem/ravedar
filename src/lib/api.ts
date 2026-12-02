@@ -1,24 +1,34 @@
-import { TICKETMASTER_KEY, WEBSITES } from '../config/sources';
+import { FEED_URL, TICKETMASTER_KEY, WEBSITES } from '../config/sources';
 import { demoEvents } from './demo';
 import { distanceKm, type UserLocation } from './location';
 import { fetchTicketmaster } from './sources/ticketmaster';
 import { fetchWebsites } from './sources/websites';
 import type { Filters, RaveEvent } from './types';
 
-/** True when no real source is configured and the app shows sample raves. */
-export const isDemo = !TICKETMASTER_KEY && WEBSITES.length === 0;
+/** True when the list only holds made-up sample raves. */
+export const isDemoList = (events: RaveEvent[]) => events.length > 0 && events.every((e) => e.source === 'demo');
+
+/** The scraped feed published by the GitHub Action (see scraper/). */
+async function fetchFeed(): Promise<RaveEvent[]> {
+  const res = await fetch(`${FEED_URL}?t=${Math.floor(Date.now() / 300_000)}`);
+  if (!res.ok) throw new Error(`Feed error ${res.status}`);
+  const json = (await res.json()) as { events?: RaveEvent[] };
+  return json.events ?? [];
+}
 
 /** Fetches raves from all sources straight from the internet. */
 export async function fetchEvents(): Promise<RaveEvent[]> {
-  if (isDemo) return [...demoEvents];
-
-  const [tm, web] = await Promise.allSettled([
+  const results = await Promise.allSettled([
+    fetchFeed(),
     TICKETMASTER_KEY ? fetchTicketmaster(TICKETMASTER_KEY) : Promise.resolve([]),
     WEBSITES.length ? fetchWebsites(WEBSITES) : Promise.resolve([]),
   ]);
-  if (tm.status === 'rejected' && (web.status === 'rejected' || !WEBSITES.length)) throw tm.reason;
-
-  const all = [...(tm.status === 'fulfilled' ? tm.value : []), ...(web.status === 'fulfilled' ? web.value : [])];
+  const all = results.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
+  if (all.length === 0) {
+    // Feed unreachable (offline) → show the error; feed empty (not run yet) → sample raves
+    if (results[0].status === 'rejected') throw results[0].reason;
+    return [...demoEvents];
+  }
 
   // Same party from two sources → keep one (same title, same day)
   const seen = new Set<string>();

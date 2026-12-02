@@ -6,7 +6,7 @@ import { AccentGlow } from '../../components/AccentGlow';
 import { EventCard } from '../../components/EventCard';
 import { Chip, Empty, Txt } from '../../components/ui';
 import { useAccent } from '../../lib/accent';
-import { applyFilters, isDemo } from '../../lib/api';
+import { applyFilters, isDemoList } from '../../lib/api';
 import { useApp } from '../../lib/store';
 import { colors, radius } from '../../lib/theme';
 import { GENRES, type Filters } from '../../lib/types';
@@ -31,6 +31,7 @@ export default function Nearby() {
   const accent = useAccent();
   const { events, loading, refresh, error, filters, setFilters, location, locationState, retryLocation } = useApp();
   const shown = useMemo(() => applyFilters(events, filters, location), [events, filters, location]);
+  const isDemo = isDemoList(events);
 
   const toggleGenre = (g: (typeof GENRES)[number]) =>
     setFilters({ ...filters, genres: filters.genres.includes(g) ? filters.genres.filter((x) => x !== g) : [...filters.genres, g] });
@@ -57,7 +58,7 @@ export default function Nearby() {
       {isDemo && (
         <View style={styles.demo}>
           <Ionicons name="flask-outline" size={14} color={colors.lime} />
-          <Txt size={12} color={colors.lime} style={{ flex: 1 }}>Sample raves. Add a Ticketmaster key to load real raves (see README).</Txt>
+          <Txt size={12} color={colors.lime} style={{ flex: 1 }}>Sample raves. Real raves will show up once the rave feed has run (see README).</Txt>
         </View>
       )}
 

@@ -10,21 +10,26 @@ filterable by genre. The app fetches the raves from the internet itself, with no
 
 ## Where the raves come from
 
-The app fetches them directly from:
+1. **The RAVEDAR feed** (main source, no key needed).
+   A GitHub Action (**Actions → Scrape raves**) runs every 4 hours. It reads the agenda pages in
+   `scraper/sources.json`, takes the schema.org Event data these sites publish for Google, looks up
+   coordinates via OpenStreetMap, and publishes `raves.json` on the `data` branch. The app downloads that file.
+   - Add or remove a site: edit `scraper/sources.json` (`danceOnly` for venues that also host concerts,
+     `follow` when the agenda page links to separate event pages).
+   - See what each site returned: open the latest **Scrape raves** run, or `sources` in
+     [raves.json](https://github.com/planetsem/ravedar/blob/data/raves.json).
+   - Only add sites that are fine with it; their flyers are shown in the app.
+2. **Ticketmaster** (optional): official Discovery API, free key from
+   [developer.ticketmaster.com](https://developer.ticketmaster.com) (a normal e-mail address works).
 
-1. **Ticketmaster**: official Discovery API, filtered to dance/electronic in the Netherlands.
-   Needs a free key: sign up at [developer.ticketmaster.com](https://developer.ticketmaster.com) → *My Apps* → copy the **Consumer Key**.
-2. **Club/organiser websites** (optional): add agenda pages to `src/config/sources.ts`.
-   The app reads the schema.org Event data these sites publish for Google. Only add sites you have permission for.
-
-Without a key the app shows made-up sample raves.
+If the feed is empty the app shows made-up sample raves.
 
 Not used: Instagram, Resident Advisor and Partyflock. They have no open API and their terms forbid scraping.
 
 ## Get the APK (built automatically on GitHub)
 
 1. In this repo: **Settings → Secrets and variables → Actions → New repository secret**
-   - `EXPO_PUBLIC_TICKETMASTER_KEY` = your Ticketmaster Consumer Key
+   - `EXPO_PUBLIC_TICKETMASTER_KEY` (optional) = your Ticketmaster Consumer Key
    - `GOOGLE_MAPS_API_KEY` (optional) = real Google map; without it the app shows its own neon map
 2. **Actions → Android APK → Run workflow** (also runs on every push to `main`).
 3. When it's done (~15 min): **Releases → RAVEDAR.apk**, or always the newest:
@@ -36,7 +41,7 @@ New builds install as an update over the old one (fixed test signing key in `and
 ## Run it on your computer
 
 ```bash
-cp .env.example .env    # fill in your Ticketmaster key
+cp .env.example .env    # optional: Ticketmaster key
 npm install
 npx expo start          # scan the QR code with Expo Go on Android
 ```
@@ -47,7 +52,8 @@ npx expo start          # scan the QR code with Expo Go on Android
 src/app/(tabs)/index.tsx        Nearby: location, radius, genre, time, sort, list
 src/app/(tabs)/map.tsx          Map
 src/app/event/[id].tsx          Rave page
-src/config/sources.ts           Ticketmaster key + website list
+src/config/sources.ts           Feed URL, Ticketmaster key, website list
+scraper/                        Rave scraper (runs on GitHub Actions)
 src/lib/sources/ticketmaster.ts Ticketmaster → rave
 src/lib/sources/websites.ts     schema.org JSON-LD → rave
 src/lib/location.ts             Your location + distance

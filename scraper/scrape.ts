@@ -1,0 +1,169 @@
+/**
+ * RAVEDAR scraper. Runs on GitHub Actions (see .github/workflows/scrape-raves.yml).
+ *
+ * Reads the agenda pages in scraper/sources.json, takes the schema.org Event data
+ * (JSON-LD) they publish, adds coordinates where missing (OpenStreetMap Nominatim),
+ * and writes out/raves.json. The workflow publishes that file on the `data` branch,
+ * where the app downloads it.
+ *
+ * Run locally: npx tsx scraper/scrape.ts
+ */
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { RAVE_HINT } from '../src/lib/genres';
+import { extractJsonLdEvents, mapJsonLdEvent } from '../src/lib/sources/websites';
+import type { RaveEvent } from '../src/lib/types';
+
+type Source = { name: string; url: string; danceOnly?: boolean; follow?: boolean; maxPages?: number };
+type SourceReport = { name: string; url: string; events: number; pages: number; error?: string };
+
+const OUT_DIR = 'out';
+const GEOCACHE = `${OUT_DIR}/geocache.json`;
+const UA = 'RAVEDAR-scraper/1.0 (+https://github.com/planetsem/ravedar)';
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function get(url: string): Promise<string> {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'nl,en;q=0.8' },
+    signal: AbortSignal.timeout(20_000),
+    redirect: 'follow',
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+/** Links on an agenda page that look like event pages on the same site. */
+function eventLinks(html: string, base: string, max: number): string[] {
+  const host = new URL(base).host;
+  const out = new Set<string>();
+  for (const m of html.matchAll(/href=["']([^"'#]+)["']/gi)) {
+    let u: URL;
+    try {
+      u = new URL(m[1], base);
+    } catch {
+      continue;
+    }
+    if (u.host !== host || u.href === base) continue;
+    const path = u.pathname.toLowerCase();
+    if (!/\/(agenda|event|events|evenement|evenementen|programma|program|programme|party|parties|tickets?)\/[^/]+/.test(path)) continue;
+    if (/\.(jpe?g|png|gif|webp|svg|pdf|css|js)$/.test(path)) continue;
+    out.add(u.origin + u.pathname);
+    if (out.size >= max) break;
+  }
+  return [...out];
+}
+
+async function scrapeSource(src: Source): Promise<{ events: RaveEvent[]; report: SourceReport }> {
+  const report: SourceReport = { name: src.name, url: src.url, events: 0, pages: 1 };
+  const site = { name: src.name, url: src.url };
+  const events: RaveEvent[] = [];
+  const take = (html: string, pageUrl: string) => {
+    for (const raw of extractJsonLdEvents(html)) {
+      const e = mapJsonLdEvent({ url: pageUrl, ...raw }, site);
+      if (!e) continue;
+      if (src.danceOnly && e.genres.includes('Other') && !RAVE_HINT.test(`${e.title} ${e.description ?? ''}`)) continue;
+      events.push(e);
+    }
+  };
+
+  try {
+    const html = await get(src.url);
+    take(html, src.url);
+    if (src.follow && events.length === 0) {
+      for (const link of eventLinks(html, src.url, src.maxPages ?? 40)) {
+        await sleep(400); // be gentle with the site
+        try {
+          take(await get(link), link);
+          report.pages++;
+        } catch {
+          /* skip a broken event page */
+        }
+      }
+    }
+  } catch (err) {
+    report.error = err instanceof Error ? err.message : String(err);
+  }
+  report.events = events.length;
+  return { events, report };
+}
+
+// ---------- coordinates (OpenStreetMap Nominatim, max 1 request/second, cached) ----------
+const geocache: Record<string, [number, number] | null> = existsSync(GEOCACHE)
+  ? JSON.parse(readFileSync(GEOCACHE, 'utf8'))
+  : {};
+let geoCalls = 0;
+
+async function geocode(q: string): Promise<[number, number] | null> {
+  const key = q.toLowerCase().trim();
+  if (key in geocache) return geocache[key];
+  if (geoCalls >= 150) return null; // keep each run short; the rest gets done next run
+  geoCalls++;
+  await sleep(1100);
+  try {
+    const params = new URLSearchParams({ q, format: 'json', limit: '1', countrycodes: 'nl' });
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, { headers: { 'User-Agent': UA } });
+    const hit = res.ok ? ((await res.json()) as { lat: string; lon: string }[])[0] : undefined;
+    geocache[key] = hit ? [Number(hit.lat), Number(hit.lon)] : null;
+  } catch {
+    return null; // network hiccup: don't cache, try again next run
+  }
+  return geocache[key];
+}
+
+async function addCoordinates(events: RaveEvent[]) {
+  for (const e of events) {
+    if (e.lat != null && e.lng != null) continue;
+    const city = e.city && e.city !== 'Unknown' ? e.city : '';
+    const tries = [
+      [e.venue, e.address, city].filter(Boolean).join(', '),
+      e.address && city ? `${e.address}, ${city}` : '',
+      city,
+    ].filter(Boolean);
+    for (const q of tries) {
+      const hit = await geocode(q);
+      if (hit) {
+        [e.lat, e.lng] = hit;
+        break;
+      }
+    }
+  }
+}
+
+// ---------- main ----------
+async function main() {
+  mkdirSync(OUT_DIR, { recursive: true });
+  const { sources } = JSON.parse(readFileSync('scraper/sources.json', 'utf8')) as { sources: Source[] };
+
+  const all: RaveEvent[] = [];
+  const reports: SourceReport[] = [];
+  for (const src of sources) {
+    const { events, report } = await scrapeSource(src);
+    console.log(`${report.error ? '✗' : '✓'} ${src.name}: ${report.events} events (${report.pages} pages)${report.error ? ` – ${report.error}` : ''}`);
+    all.push(...events);
+    reports.push(report);
+  }
+
+  // Same party from two sources → keep the one with the most info
+  const score = (e: RaveEvent) => [e.image_url, e.lat, e.address, e.price_from, e.lineup.length].filter(Boolean).length;
+  const byKey = new Map<string, RaveEvent>();
+  for (const e of all) {
+    const key = `${e.title.toLowerCase().replace(/[^a-z0-9]/g, '')}|${e.starts_at.slice(0, 10)}`;
+    const prev = byKey.get(key);
+    if (!prev || score(e) > score(prev)) byKey.set(key, e);
+  }
+  const events = [...byKey.values()].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+
+  await addCoordinates(events);
+
+  writeFileSync(GEOCACHE, JSON.stringify(geocache));
+  writeFileSync(
+    `${OUT_DIR}/raves.json`,
+    JSON.stringify({ updated_at: new Date().toISOString(), count: events.length, sources: reports, events }),
+  );
+  const located = events.filter((e) => e.lat != null).length;
+  console.log(`\n${events.length} raves (${located} with location) from ${reports.filter((r) => r.events).length} sources`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
