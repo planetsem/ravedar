@@ -24,6 +24,8 @@ type Source = {
   /** The site writes Dutch local time but labels it UTC ("+00:00"); treat it as local time */
   localTime?: boolean;
   follow?: boolean;
+  /** Also open every same-site link whose path matches this regex (e.g. club pages with their own agenda) */
+  followPattern?: string;
   maxPages?: number;
   /** Used when the site's event data has no (full) address */
   venue?: string;
@@ -116,6 +118,9 @@ function eventLinks(html: string, base: string, max: number): string[] {
   return [...out];
 }
 
+/** Pages already read in this run (club pages show up under several cities) */
+const visited = new Set<string>();
+
 async function scrapeSource(src: Source): Promise<{ events: RaveEvent[]; report: SourceReport }> {
   const report: SourceReport = { name: src.name, url: src.url, events: 0, pages: 1 };
   const site = { name: src.name, url: src.url };
@@ -145,6 +150,25 @@ async function scrapeSource(src: Source): Promise<{ events: RaveEvent[]; report:
   try {
     const page = await get(src.url);
     take(page.html, page.url);
+    if (src.followPattern) {
+      const re = new RegExp(src.followPattern);
+      const host = new URL(page.url).host;
+      const links = [...new Set([...page.html.matchAll(/href=["']([^"'#?]+)["']/gi)]
+        .map((m) => { try { return new URL(m[1], page.url); } catch { return null; } })
+        .filter((u): u is URL => !!u && u.host === host && re.test(u.pathname))
+        .map((u) => u.origin + u.pathname))].slice(0, src.maxPages ?? 40);
+      for (const link of links) {
+        if (visited.has(link)) continue;
+        visited.add(link);
+        await sleep(400);
+        try {
+          take((await get(link)).html, link);
+          report.pages++;
+        } catch {
+          /* skip */
+        }
+      }
+    }
     if (src.follow && events.length === 0) {
       for (const link of eventLinks(page.html, page.url, src.maxPages ?? 80)) {
         await sleep(400); // be gentle with the site

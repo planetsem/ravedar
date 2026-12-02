@@ -1,5 +1,5 @@
 {
-  "_comment": "Agenda pages the scraper reads (check new ones with Actions → Probe rave sites). It takes the schema.org Event data (JSON-LD) the sites publish for Google. filter: strict = venue that also hosts concerts, keep only clear raves/club nights; light = dance agenda, only drop obvious concerts. follow = open the event pages the agenda links to. venue/address/city = used when the event data has no address. defaultGenre = genre when none is detected. localTime = site writes local time but labels it UTC.",
+  "_comment": "Agenda pages the scraper reads (check new ones with Actions → Probe rave sites). It takes the schema.org Event data (JSON-LD) the sites publish for Google. filter: strict = venue that also hosts concerts, keep only clear raves/club nights; light = dance agenda, only drop obvious concerts. followPattern = also open same-site links matching this regex (e.g. club pages). follow = open the event pages the agenda links to. venue/address/city = used when the event data has no address. defaultGenre = genre when none is detected. localTime = site writes local time but labels it UTC.",
   "sources": [
     {
       "name": "BASIS Utrecht",
@@ -22,49 +22,65 @@
       "name": "Techno Airlines – Amsterdam",
       "url": "https://www.technoairlines.com/events/amsterdam",
       "filter": "light",
-      "defaultGenre": "Techno"
+      "defaultGenre": "Techno",
+      "followPattern": "^/club/[^/]+/?$",
+      "maxPages": 40
     },
     {
       "name": "Techno Airlines – Rotterdam",
       "url": "https://www.technoairlines.com/events/rotterdam",
       "filter": "light",
-      "defaultGenre": "Techno"
+      "defaultGenre": "Techno",
+      "followPattern": "^/club/[^/]+/?$",
+      "maxPages": 40
     },
     {
       "name": "Techno Airlines – Utrecht",
       "url": "https://www.technoairlines.com/events/utrecht",
       "filter": "light",
-      "defaultGenre": "Techno"
+      "defaultGenre": "Techno",
+      "followPattern": "^/club/[^/]+/?$",
+      "maxPages": 40
     },
     {
       "name": "Techno Airlines – Eindhoven",
       "url": "https://www.technoairlines.com/events/eindhoven",
       "filter": "light",
-      "defaultGenre": "Techno"
+      "defaultGenre": "Techno",
+      "followPattern": "^/club/[^/]+/?$",
+      "maxPages": 40
     },
     {
       "name": "Techno Airlines – Den Haag",
       "url": "https://www.technoairlines.com/events/the-hague",
       "filter": "light",
-      "defaultGenre": "Techno"
+      "defaultGenre": "Techno",
+      "followPattern": "^/club/[^/]+/?$",
+      "maxPages": 40
     },
     {
       "name": "Techno Airlines – Groningen",
       "url": "https://www.technoairlines.com/events/groningen",
       "filter": "light",
-      "defaultGenre": "Techno"
+      "defaultGenre": "Techno",
+      "followPattern": "^/club/[^/]+/?$",
+      "maxPages": 40
     },
     {
       "name": "Techno Airlines – Nijmegen",
       "url": "https://www.technoairlines.com/events/nijmegen",
       "filter": "light",
-      "defaultGenre": "Techno"
+      "defaultGenre": "Techno",
+      "followPattern": "^/club/[^/]+/?$",
+      "maxPages": 40
     },
     {
       "name": "Techno Airlines – Maastricht",
       "url": "https://www.technoairlines.com/events/maastricht",
       "filter": "light",
-      "defaultGenre": "Techno"
+      "defaultGenre": "Techno",
+      "followPattern": "^/club/[^/]+/?$",
+      "maxPages": 40
     },
     {
       "name": "Festivalfans – agenda",
@@ -183,6 +199,60 @@
     {
       "name": "Festivalfans – nieuwjaar",
       "url": "https://festivalfans.nl/events/nieuwjaar/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – december",
+      "url": "https://festivalfans.nl/events/december/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – januari",
+      "url": "https://festivalfans.nl/events/januari/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – februari",
+      "url": "https://festivalfans.nl/events/februari/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – maart",
+      "url": "https://festivalfans.nl/events/maart/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – april",
+      "url": "https://festivalfans.nl/events/april/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – mei",
+      "url": "https://festivalfans.nl/events/mei/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – juni",
+      "url": "https://festivalfans.nl/events/juni/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – juli",
+      "url": "https://festivalfans.nl/events/juli/",
+      "filter": "light",
+      "localTime": true
+    },
+    {
+      "name": "Festivalfans – augustus",
+      "url": "https://festivalfans.nl/events/augustus/",
       "filter": "light",
       "localTime": true
     },
