@@ -1,24 +1,63 @@
 {
-  "_comment": "Agenda pages the scraper reads. It takes the schema.org Event data (JSON-LD) the sites publish for Google. danceOnly = venue that also has concerts, keep only club nights/raves. follow = the agenda page itself has no event data, so open the event pages it links to.",
+  "_comment": "Agenda pages the scraper reads (checked with Actions → Probe rave sites). It takes the schema.org Event data (JSON-LD) the sites publish for Google. danceOnly = venue that also has concerts, keep only club nights/raves. follow = open the event pages the agenda links to. venue/address/city = used when the site's event data has no address.",
   "sources": [
-    { "name": "Eventbrite – techno", "url": "https://www.eventbrite.nl/d/netherlands/techno/" },
-    { "name": "Eventbrite – rave", "url": "https://www.eventbrite.nl/d/netherlands/rave/" },
-    { "name": "Eventbrite – hardstyle", "url": "https://www.eventbrite.nl/d/netherlands/hardstyle/" },
-    { "name": "Eventbrite – hardbounce", "url": "https://www.eventbrite.nl/d/netherlands/hardbounce/" },
-    { "name": "Eventbrite – drum and bass", "url": "https://www.eventbrite.nl/d/netherlands/drum-and-bass/" },
-    { "name": "DJGuide", "url": "https://www.djguide.nl/partyagenda.p", "follow": true },
-    { "name": "Shelter", "url": "https://shelteramsterdam.nl/agenda/", "follow": true },
-    { "name": "Radion", "url": "https://radion.amsterdam/agenda", "follow": true },
-    { "name": "Garage Noord", "url": "https://www.garagenoord.com/", "follow": true },
-    { "name": "Maassilo", "url": "https://www.maassilo.com/agenda", "follow": true },
-    { "name": "Paradigm", "url": "https://paradigm-groningen.nl/agenda", "follow": true },
-    { "name": "Melkweg", "url": "https://www.melkweg.nl/en/agenda/", "danceOnly": true, "follow": true },
-    { "name": "Paradiso", "url": "https://www.paradiso.nl/en/program", "danceOnly": true, "follow": true },
-    { "name": "Doornroosje", "url": "https://www.doornroosje.nl/agenda/", "danceOnly": true, "follow": true },
-    { "name": "013", "url": "https://www.013.nl/programma", "danceOnly": true, "follow": true },
-    { "name": "Effenaar", "url": "https://www.effenaar.nl/agenda", "danceOnly": true, "follow": true },
-    { "name": "TivoliVredenburg", "url": "https://www.tivolivredenburg.nl/agenda/", "danceOnly": true, "follow": true },
-    { "name": "Q-dance", "url": "https://www.q-dance.com/en/events", "follow": true },
-    { "name": "Awakenings", "url": "https://www.awakenings.com/en/", "follow": true }
+    {
+      "name": "Paradiso",
+      "url": "https://www.paradiso.nl/en/program",
+      "danceOnly": true,
+      "follow": true,
+      "maxPages": 120,
+      "venue": "Paradiso",
+      "address": "Weteringschans 6-8",
+      "city": "Amsterdam"
+    },
+    {
+      "name": "Doornroosje",
+      "url": "https://www.doornroosje.nl/agenda/",
+      "danceOnly": true,
+      "follow": true,
+      "maxPages": 150,
+      "venue": "Doornroosje",
+      "address": "Groenestraat 90",
+      "city": "Nijmegen"
+    },
+    {
+      "name": "Effenaar",
+      "url": "https://www.effenaar.nl/agenda",
+      "danceOnly": true,
+      "follow": true,
+      "maxPages": 130,
+      "venue": "Effenaar",
+      "address": "Dommelstraat 2",
+      "city": "Eindhoven"
+    },
+    {
+      "name": "BIRD Rotterdam",
+      "url": "https://bird-rotterdam.nl/",
+      "danceOnly": true,
+      "follow": true,
+      "venue": "BIRD",
+      "address": "Raampoortstraat 24",
+      "city": "Rotterdam"
+    },
+    {
+      "name": "Gigant",
+      "url": "https://www.gigant.nl/programma/",
+      "danceOnly": true,
+      "follow": true,
+      "maxPages": 80,
+      "venue": "Gigant",
+      "address": "Nieuwstraat 377",
+      "city": "Apeldoorn"
+    },
+    {
+      "name": "Metropool",
+      "url": "https://metropool.nl/agenda",
+      "danceOnly": true,
+      "follow": true,
+      "venue": "Metropool",
+      "address": "Weth. Kieftstraat 1",
+      "city": "Hengelo"
+    }
   ]
 }

@@ -46,3 +46,6 @@ yarn-error.*
 /ios
 dist/
 node_modules
+
+# scraper output
+out/

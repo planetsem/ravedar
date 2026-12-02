@@ -13,7 +13,17 @@ import { RAVE_HINT } from '../src/lib/genres';
 import { extractJsonLdEvents, mapJsonLdEvent } from '../src/lib/sources/websites';
 import type { RaveEvent } from '../src/lib/types';
 
-type Source = { name: string; url: string; danceOnly?: boolean; follow?: boolean; maxPages?: number };
+type Source = {
+  name: string;
+  url: string;
+  danceOnly?: boolean;
+  follow?: boolean;
+  maxPages?: number;
+  /** Used when the site's event data has no (full) address */
+  venue?: string;
+  address?: string;
+  city?: string;
+};
 type SourceReport = { name: string; url: string; events: number; pages: number; error?: string };
 
 const OUT_DIR = 'out';
@@ -21,19 +31,30 @@ const GEOCACHE = `${OUT_DIR}/geocache.json`;
 const UA = 'RAVEDAR-scraper/1.0 (+https://github.com/planetsem/ravedar)';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function get(url: string): Promise<string> {
+async function get(url: string): Promise<{ html: string; url: string }> {
   const res = await fetch(url, {
     headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'nl,en;q=0.8' },
     signal: AbortSignal.timeout(20_000),
     redirect: 'follow',
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.text();
+  return { html: await res.text(), url: res.url || url };
+}
+
+/** "2026-12-02T20:30:00" without a time zone means Dutch local time. */
+function withNlZone(d: unknown): unknown {
+  if (typeof d !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(d) || /(Z|[+-]\d{2}:?\d{2})$/.test(d)) return d;
+  const base = d.slice(0, 19);
+  const asUtc = new Date(`${base}Z`);
+  const nlHour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', hourCycle: 'h23' }).format(asUtc));
+  const offset = (nlHour - asUtc.getUTCHours() + 24) % 24; // 1 in winter, 2 in summer
+  return `${base}+0${offset}:00`;
 }
 
 /** Links on an agenda page that look like event pages on the same site. */
 function eventLinks(html: string, base: string, max: number): string[] {
-  const host = new URL(base).host;
+  const bare = (h: string) => h.replace(/^www\./, '');
+  const host = bare(new URL(base).host);
   const out = new Set<string>();
   for (const m of html.matchAll(/href=["']([^"'#]+)["']/gi)) {
     let u: URL;
@@ -42,9 +63,9 @@ function eventLinks(html: string, base: string, max: number): string[] {
     } catch {
       continue;
     }
-    if (u.host !== host || u.href === base) continue;
+    if (bare(u.host) !== host || u.href === base) continue;
     const path = u.pathname.toLowerCase();
-    if (!/\/(agenda|event|events|evenement|evenementen|programma|program|programme|party|parties|tickets?)\/[^/]+/.test(path)) continue;
+    if (!/\/(agenda|event|events|evenement|evenementen|clubnacht|programma|program|programme|party|parties|tickets?)\/[^/]+/.test(path)) continue;
     if (/\.(jpe?g|png|gif|webp|svg|pdf|css|js)$/.test(path)) continue;
     out.add(u.origin + u.pathname);
     if (out.size >= max) break;
@@ -58,21 +79,29 @@ async function scrapeSource(src: Source): Promise<{ events: RaveEvent[]; report:
   const events: RaveEvent[] = [];
   const take = (html: string, pageUrl: string) => {
     for (const raw of extractJsonLdEvents(html)) {
-      const e = mapJsonLdEvent({ url: pageUrl, ...raw }, site);
+      const fixed = { url: pageUrl, ...raw, startDate: withNlZone(raw.startDate), endDate: withNlZone(raw.endDate), doorTime: withNlZone(raw.doorTime) };
+      const e = mapJsonLdEvent(fixed, site);
       if (!e) continue;
+      if (src.venue && (!e.address || e.city === 'Unknown')) {
+        e.venue = e.venue && e.venue !== src.venue && e.venue !== src.name ? `${src.venue} – ${e.venue}` : src.venue;
+        e.address = src.address ?? e.address;
+        e.city = src.city ?? e.city;
+        e.lat = e.lng = null;
+      }
+      e.organizer = e.organizer === src.name ? src.venue ?? src.name : e.organizer;
       if (src.danceOnly && e.genres.includes('Other') && !RAVE_HINT.test(`${e.title} ${e.description ?? ''}`)) continue;
       events.push(e);
     }
   };
 
   try {
-    const html = await get(src.url);
-    take(html, src.url);
+    const page = await get(src.url);
+    take(page.html, page.url);
     if (src.follow && events.length === 0) {
-      for (const link of eventLinks(html, src.url, src.maxPages ?? 40)) {
+      for (const link of eventLinks(page.html, page.url, src.maxPages ?? 80)) {
         await sleep(400); // be gentle with the site
         try {
-          take(await get(link), link);
+          take((await get(link)).html, link);
           report.pages++;
         } catch {
           /* skip a broken event page */
