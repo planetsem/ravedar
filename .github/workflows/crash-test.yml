@@ -59,6 +59,7 @@ jobs:
             adb logcat -d '*:E' > errors.txt || true
             echo "=== CRASH BUFFER ==="; cat crash.txt
             echo "=== ERRORS (app) ==="; grep -iE "ravedar|ReactNative|AndroidRuntime|FATAL|hermes|expo" errors.txt | head -150
+            echo "=== LIFECYCLE ==="; adb logcat -d | grep -iE "nt4tech|ActivityManager|ActivityTaskManager|lowmemory|lmkd|chromium|cr_|WebView|DEBUG|libc|ReactNativeJS|SIGSEGV|tombstone" | tail -200
 
       - name: Upload screenshots
         if: always()
