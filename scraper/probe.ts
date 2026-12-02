@@ -31,6 +31,7 @@ for (const url of process.argv.slice(2)) {
     const nextData = /__NEXT_DATA__|__NUXT__|window\.__INITIAL_STATE__/.test(html);
     console.log(`PROBE ${url} → ${res.status} ${res.url !== url ? `(→ ${res.url}) ` : ''}${html.length}b | ld-events=${ld.length} | types=${[...new Set(ldTypes)].slice(0, 8).join(',')} | js-data=${nextData} | links ${top}`);
     if (ld[0]) console.log(`PROBE   first: ${ld[0].name} @ ${ld[0].startDate}`);
+    if (ld[0] && process.env.DUMP) console.log(`PROBE   json: ${JSON.stringify(ld[0]).slice(0, 1500)}`);
     // Try two links under the most common path to see if event pages carry JSON-LD
     const bare = (h: string) => h.replace(/^www\./, '');
     for (const [prefix] of [...paths].sort((a, b) => b[1] - a[1]).filter(([k]) => !/assets|_nuxt|dist|wp-|build|css|img|favicon|storage|core/.test(k)).slice(0, 2)) {

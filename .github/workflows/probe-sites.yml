@@ -20,3 +20,4 @@ jobs:
       - run: npx -y tsx@4 scraper/probe.ts $URLS
         env:
           URLS: ${{ inputs.urls }}
+          DUMP: '1'
