@@ -227,7 +227,9 @@ async function main() {
     const prev = byKey.get(key);
     if (!prev || score(e) > score(prev)) byKey.set(key, e);
   }
-  const events = [...byKey.values()].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+  // Some agendas also list parties just across the border
+  const ABROAD = /^(antwerpen|antwerp|gent|ghent|brussel|brussels|bruxelles|hasselt|genk|leuven|brugge|kortrijk|mechelen|lommel|d(ü|ue)sseldorf|k(ö|oe)ln|cologne|aachen|essen|dortmund|kleve|emmerich|gronau|m(ü|ue)nster)$/i;
+  const events = [...byKey.values()].filter((e) => !ABROAD.test(e.city.trim())).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
 
   await addCoordinates(events);
 

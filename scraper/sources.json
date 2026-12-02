@@ -49,12 +49,6 @@
       "defaultGenre": "Techno"
     },
     {
-      "name": "Techno Airlines – Den Haag 2",
-      "url": "https://www.technoairlines.com/events/den-haag",
-      "filter": "light",
-      "defaultGenre": "Techno"
-    },
-    {
       "name": "Techno Airlines – Groningen",
       "url": "https://www.technoairlines.com/events/groningen",
       "filter": "light",
@@ -67,44 +61,8 @@
       "defaultGenre": "Techno"
     },
     {
-      "name": "Techno Airlines – Tilburg",
-      "url": "https://www.technoairlines.com/events/tilburg",
-      "filter": "light",
-      "defaultGenre": "Techno"
-    },
-    {
-      "name": "Techno Airlines – Arnhem",
-      "url": "https://www.technoairlines.com/events/arnhem",
-      "filter": "light",
-      "defaultGenre": "Techno"
-    },
-    {
-      "name": "Techno Airlines – Haarlem",
-      "url": "https://www.technoairlines.com/events/haarlem",
-      "filter": "light",
-      "defaultGenre": "Techno"
-    },
-    {
-      "name": "Techno Airlines – Breda",
-      "url": "https://www.technoairlines.com/events/breda",
-      "filter": "light",
-      "defaultGenre": "Techno"
-    },
-    {
       "name": "Techno Airlines – Maastricht",
       "url": "https://www.technoairlines.com/events/maastricht",
-      "filter": "light",
-      "defaultGenre": "Techno"
-    },
-    {
-      "name": "Techno Airlines – Leiden",
-      "url": "https://www.technoairlines.com/events/leiden",
-      "filter": "light",
-      "defaultGenre": "Techno"
-    },
-    {
-      "name": "Techno Airlines – Zwolle",
-      "url": "https://www.technoairlines.com/events/zwolle",
       "filter": "light",
       "defaultGenre": "Techno"
     },
@@ -175,12 +133,6 @@
       "localTime": true
     },
     {
-      "name": "Festivalfans – Maastricht",
-      "url": "https://festivalfans.nl/stad/maastricht/",
-      "filter": "light",
-      "localTime": true
-    },
-    {
       "name": "Festivalfans – Zwolle",
       "url": "https://festivalfans.nl/stad/zwolle/",
       "filter": "light",
@@ -189,12 +141,6 @@
     {
       "name": "Festivalfans – Biddinghuizen",
       "url": "https://festivalfans.nl/stad/biddinghuizen/",
-      "filter": "light",
-      "localTime": true
-    },
-    {
-      "name": "Festivalfans – Hilversum",
-      "url": "https://festivalfans.nl/stad/hilversum/",
       "filter": "light",
       "localTime": true
     },
@@ -229,20 +175,8 @@
       "localTime": true
     },
     {
-      "name": "Festivalfans – drum and bass",
-      "url": "https://festivalfans.nl/events/drum-and-bass/",
-      "filter": "light",
-      "localTime": true
-    },
-    {
       "name": "Festivalfans – trance",
       "url": "https://festivalfans.nl/events/trance/",
-      "filter": "light",
-      "localTime": true
-    },
-    {
-      "name": "Festivalfans – uptempo",
-      "url": "https://festivalfans.nl/events/uptempo/",
       "filter": "light",
       "localTime": true
     },
