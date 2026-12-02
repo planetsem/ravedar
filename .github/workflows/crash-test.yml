@@ -35,6 +35,9 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
+          profile: pixel_6
+          ram-size: 4096M
+          cores: 4
           script: |
             adb install -r RAVEDAR.apk
             adb shell pm grant nl.student4tech.ravedar android.permission.ACCESS_FINE_LOCATION
