@@ -186,9 +186,14 @@ async function geocode(q: string): Promise<[number, number] | null> {
   return geocache[key];
 }
 
+/** Roughly the Netherlands; coordinates outside it are a bad lookup on the source site. */
+const inNl = (lat?: number | null, lng?: number | null) =>
+  lat != null && lng != null && lat > 50.7 && lat < 53.7 && lng > 3.2 && lng < 7.3;
+
 async function addCoordinates(events: RaveEvent[]) {
   for (const e of events) {
-    if (e.lat != null && e.lng != null) continue;
+    if (inNl(e.lat, e.lng)) continue;
+    e.lat = e.lng = null;
     const city = e.city && e.city !== 'Unknown' ? e.city : '';
     const tries = [
       [e.venue, e.address, city].filter(Boolean).join(', '),

@@ -34,6 +34,7 @@ const html = `<!DOCTYPE html><html><head>
   .leaflet-bar a{background:${colors.surface2};color:${colors.text};border-color:#2a2638}
 </style></head><body><div id="map"></div><script>
   var map = L.map('map', { zoomControl: false, attributionControl: true }).setView([52.15, 5.3], 7);
+  map.setMinZoom(6);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -58,8 +59,10 @@ const html = `<!DOCTYPE html><html><head>
     }
     if (!fitted) {
       fitted = true;
-      if (user) map.setView([user.lat,user.lng], 10);
-      else if (pins.length) map.fitBounds(pins.map(function(p){return [p.lat,p.lng]}), { padding: [40,40], maxZoom: 12 });
+      var NL = [[50.75, 3.36], [53.55, 7.23]];
+      var inNl = function(lat, lng){ return lat > 50.7 && lat < 53.7 && lng > 3.2 && lng < 7.3; };
+      if (user && inNl(user.lat, user.lng)) map.setView([user.lat,user.lng], 10);
+      else map.fitBounds(NL, { padding: [10,10] });
     }
   };
   document.addEventListener('click', function(e){
