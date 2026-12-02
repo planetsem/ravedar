@@ -1,0 +1,1017 @@
+--------- beginning of main
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=0, duration=4383, is_ringtone=0, album_artist=null, resolution=null, orientation=null, artist=Unknown, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1702767290, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=1, bitrate=96000, cd_track_number=null, xmp=[], year=null, _data=/product/media/audio/notifications/Vega.ogg, _size=29310, album=notifications, genre=null, is_alarm=0, title=Vega, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:961)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:488)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:611)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:575)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.$r8$lambda$z6PmNgi8nEawad46M5nyYc14aRM(SQLiteQueryBuilder.java:0)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder$$ExternalSyntheticLambda4.apply(R8$$SyntheticClass:0)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:574)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$20(MediaProvider.java:4846)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.$r8$lambda$A8_bSAcDGkyGiCcvRo57xoMQkf8(MediaProvider.java:0)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda39.apply(R8$$SyntheticClass:0)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:4836)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:4818)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:5287)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:4980)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2653)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:5339)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2644)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2246)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:957)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:947)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:853)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:338)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:454)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:417)
+12-02 12:04:13.018  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:406)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:252)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1939)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:204)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:172)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:95)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.lang.Thread.run(Thread.java:1012)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=1000, is_ringtone=0, album_artist=null, resolution=null, orientation=null, artist=pdx, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1702767290, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=1, bitrate=80000, cd_track_number=2dB214a, xmp=[], year=null, _data=/product/media/audio/notifications/arcturus.ogg, _size=7908, album=notifications, genre=null, is_alarm=0, title=Arcturus, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:961)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:488)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:611)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:575)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.$r8$lambda$z6PmNgi8nEawad46M5nyYc14aRM(SQLiteQueryBuilder.java:0)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder$$ExternalSyntheticLambda4.apply(R8$$SyntheticClass:0)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:574)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$20(MediaProvider.java:4846)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.$r8$lambda$A8_bSAcDGkyGiCcvRo57xoMQkf8(MediaProvider.java:0)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda39.apply(R8$$SyntheticClass:0)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:4836)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:4818)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:5287)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:4980)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2653)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:5339)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2644)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2246)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:957)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:947)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:853)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:338)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:454)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:417)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:406)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:252)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1939)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:204)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:172)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:95)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 12:04:13.021  1583  1963 W ModernMediaScanner: 	at java.lang.Thread.run(Thread.java:1012)
+12-02 12:04:13.086  2530  2530 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 12:04:13.090  2530  2530 I AndroidRuntime: Using default boot image
+12-02 12:04:13.090  2530  2530 I AndroidRuntime: Leaving lock profiling enabled
+12-02 12:04:13.092  2530  2530 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 12:04:13.092  2530  2530 I app_process: Using CollectorTypeCC GC.
+12-02 12:04:13.093  1583  1963 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 225 items in 6694ms, 221 inserts 4 updates 0 deletes
+--------- beginning of system
+12-02 12:04:13.101   533  1855 D CompatibilityChangeReporter: Compat change id reported: 182734110; UID 1000; state: ENABLED
+12-02 12:04:13.104  1583  1963 W MediaProvider: Didn't find any volume for getVolume(/product/media/audio/ringtones/Ring_Synth_04.ogg)
+12-02 12:04:13.105  1583  1963 I MediaProvider: Open with lower FS for /product/media/audio/ringtones/Ring_Synth_04.ogg. Uid: 10134
+12-02 12:04:13.111  1583  1963 W MediaProvider: Didn't find any volume for getVolume(/product/media/audio/notifications/pixiedust.ogg)
+12-02 12:04:13.112  1583  1963 I MediaProvider: Open with lower FS for /product/media/audio/notifications/pixiedust.ogg. Uid: 10134
+12-02 12:04:13.118  1583  1963 W MediaProvider: Didn't find any volume for getVolume(/product/media/audio/alarms/Alarm_Classic.ogg)
+12-02 12:04:13.118  1583  1963 I MediaProvider: Open with lower FS for /product/media/audio/alarms/Alarm_Classic.ogg. Uid: 10134
+12-02 12:04:13.122  1583  1963 W MediaProvider: isAppCloneUserPair for user 0: false
+12-02 12:04:13.123  1583  1963 W MediaProvider: isAppCloneUserPair for user 0: false
+12-02 12:04:13.126  1583  1963 W MediaProvider: isAppCloneUserPair for user 0: false
+12-02 12:04:13.126  1583  1752 E StorageManager: Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
+12-02 12:04:13.126  1583  1752 W MediaProvider: Failed to update quota type for /storage/emulated/0/Android
+12-02 12:04:13.126  1583  1752 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Android
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2551)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:882)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:857)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(MediaProvider.java:0)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.lambda$onInsert$0(MediaProvider.java:916)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.$r8$lambda$fpXVCCb4tNgN0rBFXazZWCUznbc(MediaProvider.java:0)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider$5$$ExternalSyntheticLambda1.run(R8$$SyntheticClass:0)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at android.os.Looper.loop(Looper.java:294)
+12-02 12:04:13.126  1583  1752 W MediaProvider: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-02 12:04:13.129  1583  1752 E StorageManager: Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
+12-02 12:04:13.129  1583  1752 W MediaProvider: Failed to update quota type for /storage/emulated/0/Android/media
+12-02 12:04:13.129  1583  1752 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Android/media
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2551)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:882)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:857)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(MediaProvider.java:0)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.lambda$onInsert$0(MediaProvider.java:916)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.$r8$lambda$fpXVCCb4tNgN0rBFXazZWCUznbc(MediaProvider.java:0)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at com.android.providers.media.MediaProvider$5$$ExternalSyntheticLambda1.run(R8$$SyntheticClass:0)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at android.os.Looper.loop(Looper.java:294)
+12-02 12:04:13.129  1583  1752 W MediaProvider: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-02 12:04:13.134  1583  1963 I MediaProvider: Scanned external_primary due to REASON_MOUNTED, found 15 items in 14ms, 3 inserts 0 updates 0 deletes
+12-02 12:04:13.135  1583  1963 I MediaProvider: End Intent { act=com.android.providers.media.action.SCAN_VOLUME (has extras) }
+12-02 12:04:13.135  1583  1963 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///... flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-02 12:04:13.135  1583  1963 I MediaProvider: Volume MediaVolume name: [external_primary] id: [emulated;0] user: [UserHandle{0}] path: [/storage/emulated/0] externallyManaged: [false] mPublicVolume: [false] already attached
+12-02 12:04:13.135  1583  1963 I MediaProvider: End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///... flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-02 12:04:13.136  1583  1963 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///... flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-02 12:04:13.136  1583  1963 I MediaProvider: Volume MediaVolume name: [external_primary] id: [emulated;0] user: [UserHandle{0}] path: [/storage/emulated/0] externallyManaged: [false] mPublicVolume: [false] already attached
+12-02 12:04:13.136  1583  1963 I MediaProvider: End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///... flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-02 12:04:13.164  2530  2530 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-02 12:04:13.174  2530  2530 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 12:04:13.175  2530  2530 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-02 12:04:13.181  2530  2530 W app_process: Unexpected CPU variant for x86: x86_64.
+12-02 12:04:13.181  2530  2530 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-02 12:04:13.196  2530  2530 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-02 12:04:13.196  2530  2530 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-02 12:04:13.193  2530  2530 W main    : type=1400 audit(0.0:15): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+--------- beginning of kernel
+12-02 12:04:13.384     0     0 W audit   : audit_lost=1 audit_rate_limit=5 audit_backlog_limit=64
+12-02 12:04:13.388     0     0 E audit   : rate limit exceeded
+12-02 12:04:13.193  2530  2530 W main    : type=1400 audit(0.0:16): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-02 12:04:13.203  2530  2530 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-02 12:04:13.205  2530  2530 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-02 12:04:13.205  2530  2530 W Monkey  : args: [-p, nl.student4tech.ravedar, -c, android.intent.category.LAUNCHER, 1]
+12-02 12:04:13.205  2530  2530 W Monkey  :  arg: "-p"
+12-02 12:04:13.205  2530  2530 W Monkey  :  arg: "nl.student4tech.ravedar"
+12-02 12:04:13.205  2530  2530 W Monkey  :  arg: "-c"
+12-02 12:04:13.205  2530  2530 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-02 12:04:13.205  2530  2530 W Monkey  :  arg: "1"
+12-02 12:04:13.206  2530  2530 W Monkey  : data="nl.student4tech.ravedar"
+12-02 12:04:13.206  2530  2530 W Monkey  : data="android.intent.category.LAUNCHER"
+12-02 12:04:13.214   533  1855 W ActivityManager: registerReceiverWithFeature: no app for null
+12-02 12:04:13.215  2530  2530 W System  : No Compatibility callbacks set! Querying change 263076149
+12-02 12:04:13.215  2530  2530 W System  : No Compatibility callbacks set! Querying change 263076149
+12-02 12:04:13.215  2530  2530 W System  : No Compatibility callbacks set! Querying change 263076149
+12-02 12:04:13.219   533  1855 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10141; state: DISABLED
+12-02 12:04:13.220   533  1855 W ActivityTaskManager: callingPackage for (uid=2000, pid=2530) has no WPC
+12-02 12:04:13.220   533  1855 D CompatibilityChangeReporter: Compat change id reported: 244637991; UID 2000; state: ENABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10141; state: DISABLED
+12-02 12:04:13.222   533  1855 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10141; state: DISABLED
+12-02 12:04:13.223   533  1855 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10141; state: DISABLED
+12-02 12:04:13.223   533  1855 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10141; state: DISABLED
+12-02 12:04:13.224   533  1855 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10141; state: ENABLED
+12-02 12:04:13.226   533  1855 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10141; state: DISABLED
+12-02 12:04:13.226   533  1855 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10141; state: DISABLED
+12-02 12:04:13.227   533  1855 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10141; state: ENABLED
+12-02 12:04:13.227   533  1855 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10141; state: ENABLED
+12-02 12:04:13.229   533  1855 D CompatibilityChangeReporter: Compat change id reported: 194833441; UID 10141; state: ENABLED
+12-02 12:04:13.229   533  1855 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=nl.student4tech.ravedar/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-02 12:04:13.229   874   915 V WindowManagerShell: Transition requested: android.os.BinderProxy@b4c32f8 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=nl.student4tech.ravedar/.MainActivity } baseActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} topActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} origActivity=null realActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} numActivities=1 lastActiveTime=36775 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ac973d1} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{db62e36 nl.student4tech.ravedar.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-02 12:04:13.229  2530  2530 I Monkey  : Events injected: 1
+12-02 12:04:13.230   533   553 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10141; state: DISABLED
+12-02 12:04:13.230   533   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+12-02 12:04:13.237   533   616 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10141; state: ENABLED
+12-02 12:04:13.237   350   350 D Zygote  : Forked child process 2545
+12-02 12:04:13.237   533   562 I ActivityManager: Start proc 2545:nl.student4tech.ravedar/u0a141 for next-top-activity {nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity}
+12-02 12:04:13.240  2530  2530 I Monkey  : ## Network stats: elapsed time=22ms (0ms mobile, 0ms wifi, 22ms not connected)
+12-02 12:04:13.241  2530  2530 I app_process: System.exit called, status: 0
+12-02 12:04:13.241  2530  2530 I AndroidRuntime: VM exiting with result code 0.
+12-02 12:04:13.242   416   416 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-02 12:04:13.278   874   947 W ShellStartingWindow: Window background is translucent, fill background with black color
+12-02 12:04:13.284  2545  2545 I nt4tech.ravedar: Using CollectorTypeCC GC.
+12-02 12:04:13.285  2545  2545 W nt4tech.ravedar: Unexpected CPU variant for x86: x86_64.
+12-02 12:04:13.285  2545  2545 W nt4tech.ravedar: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-02 12:04:13.304   874   947 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10117; state: ENABLED
+12-02 12:04:13.309   874   947 D SplashScreenView: Build android.window.SplashScreenView{6f7bd1a V.E...... ......ID 0,0-0,0}
+12-02 12:04:13.309   874   947 D SplashScreenView: Icon: view: android.widget.ImageView{f35a04b V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@5ae4a28 size: 420
+12-02 12:04:13.309   874   947 D SplashScreenView: Branding: view: android.view.View{8bdf341 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-02 12:04:13.315   533  1854 D CoreBackPreview: Window{42e3683 u0 Splash Screen nl.student4tech.ravedar}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c814039, mPriority=0, mIsAnimationCallback=false}
+12-02 12:04:13.320  2545  2545 E nt4tech.ravedar: Not starting debugger since process cannot load the jdwp agent.
+12-02 12:04:13.333   874   874 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-02 12:04:13.334   874   874 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-02 12:04:13.351  2545  2545 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10141; state: ENABLED
+12-02 12:04:13.351  2545  2545 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10141; state: ENABLED
+12-02 12:04:13.361   533  1855 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10141; state: ENABLED
+12-02 12:04:13.370  2545  2545 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-02 12:04:13.370  2545  2545 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-02 12:04:13.376  2545  2545 D nativeloader: Configuring clns-6 for other apk /data/app/~~04UcqXqrGEY0zOkSaizPww==/nl.student4tech.ravedar-Du4ydyFgwSSrYjECOvXxXA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~04UcqXqrGEY0zOkSaizPww==/nl.student4tech.ravedar-Du4ydyFgwSSrYjECOvXxXA==/lib/x86_64:/data/app/~~04UcqXqrGEY0zOkSaizPww==/nl.student4tech.ravedar-Du4ydyFgwSSrYjECOvXxXA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/nl.student4tech.ravedar
+12-02 12:04:13.395  2545  2545 V GraphicsEnvironment: Currently set values for:
+12-02 12:04:13.395  2545  2545 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-02 12:04:13.395  2545  2545 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-02 12:04:13.397  2545  2545 V GraphicsEnvironment: ANGLE GameManagerService for nl.student4tech.ravedar: false
+12-02 12:04:13.397  2545  2545 V GraphicsEnvironment: nl.student4tech.ravedar is not listed in per-application setting
+12-02 12:04:13.397  2545  2545 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-02 12:04:13.409  1149  1681 D EGL_emulation: app_time_stats: avg=502.16ms min=52.47ms max=2150.21ms count=6
+12-02 12:04:13.422  2545  2545 W SoLoader: Initializing SoLoader: 0
+12-02 12:04:13.423  2545  2545 W SoLoader: Recording new base apk path: /data/app/~~04UcqXqrGEY0zOkSaizPww==/nl.student4tech.ravedar-Du4ydyFgwSSrYjECOvXxXA==/base.apk
+12-02 12:04:13.423  2545  2545 W SoLoader: Previously recorded 0 base apk paths.
+12-02 12:04:13.423  2545  2545 I SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+12-02 12:04:13.423  2545  2545 I SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+12-02 12:04:13.423  2545  2545 I SoLoader: Preparing SO source: DirectApkSoSource[root = [/data/app/~~04UcqXqrGEY0zOkSaizPww==/nl.student4tech.ravedar-Du4ydyFgwSSrYjECOvXxXA==/base.apk!/lib/x86_64]]
+12-02 12:04:13.430  2545  2545 I SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /data/app/~~04UcqXqrGEY0zOkSaizPww==/nl.student4tech.ravedar-Du4ydyFgwSSrYjECOvXxXA==/lib/x86_64 flags = 0]]
+12-02 12:04:13.430  2545  2545 I SoLoader: init finish: 4 SO sources prepared
+12-02 12:04:13.430  2545  2545 W SoLoader: SoLoader initialized: 8
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Entering merged library JNI_OnLoad.
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing 13 pre-merged libs (including stub)
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x741b47f6bae0
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x741b4805a3a0
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x741b4806bfe0
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x741b480ab7d0
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libreact_tracingjni_so.  onload_func: 0x741b481bac00
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x741b481bff70
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x741b481cc4f0
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0x741b481d0c40
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x741b481f8d70
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x741b482a1630
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x741b482a8590
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x741b482b0130
+12-02 12:04:13.457  2545  2545 D jni_lib_merge: About to register 12 actual methods.
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Entering merged library JNI_OnLoad.
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing 13 pre-merged libs (including stub)
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x741b47f6bae0
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x741b4805a3a0
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x741b4806bfe0
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x741b480ab7d0
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libreact_tracingjni_so.  onload_func: 0x741b481bac00
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x741b481bff70
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x741b481cc4f0
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0x741b481d0c40
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x741b481f8d70
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x741b482a1630
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x741b482a8590
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x741b482b0130
+12-02 12:04:13.471  2545  2545 D jni_lib_merge: About to register 12 actual methods.
+12-02 12:04:13.482   533  1564 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 2545
+12-02 12:04:13.494  2545  2545 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-02 12:04:13.496  2545  2571 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-02 12:04:13.499  2545  2571 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-02 12:04:13.504  2545  2571 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-02 12:04:13.563  2545  2545 D jni_lib_merge: Entering merged library JNI_OnLoad.
+12-02 12:04:13.563  2545  2545 D jni_lib_merge: Preparing 4 pre-merged libs (including stub)
+12-02 12:04:13.563  2545  2545 D jni_lib_merge: Preparing to register libhermes_executor_so.  onload_func: 0x741b483a90d0
+12-02 12:04:13.563  2545  2545 D jni_lib_merge: Preparing to register libhermesinstancejni_so.  onload_func: 0x741b483b08b0
+12-02 12:04:13.563  2545  2545 D jni_lib_merge: Preparing to register libjsijniprofiler_so.  onload_func: 0x741b483b10f0
+12-02 12:04:13.563  2545  2545 D jni_lib_merge: About to register 3 actual methods.
+12-02 12:04:13.578  1072  1072 D AvrcpBrowsablePlayerConnector: Received a message: msg.what=2
+12-02 12:04:13.578  1072  1072 V AvrcpBrowsablePlayerConnector: Timed out waiting for players
+12-02 12:04:13.578  1072  1072 I AvrcpBrowsablePlayerConnector: Successfully connected to 0 browsable players.
+12-02 12:04:13.579  1072  1072 I MediaPlayerList: init: Browsable Player list size is 0
+12-02 12:04:13.595  2545  2545 W unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Schedule
+12-02 12:04:13.595  2545  2545 W unknown:BridgelessReact: ReactHost{0}.attachSurface(surfaceId = 0)
+12-02 12:04:13.595  2545  2574 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask()
+12-02 12:04:13.595  2545  2574 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Start
+12-02 12:04:13.596  2545  2574 W unknown:BridgelessReact: ReactHost{0}.getJSBundleLoader()
+12-02 12:04:13.599  2545  2574 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating BridgelessReactContext
+12-02 12:04:13.618  2545  2574 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating ReactInstance
+12-02 12:04:13.639  2545  2545 W unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+12-02 12:04:13.639  2545  2545 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+12-02 12:04:13.641  2545  2545 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10141; state: DISABLED
+12-02 12:04:13.642  2545  2545 W OpenGLRenderer: Unknown dataspace 0
+12-02 12:04:13.650   874   915 V WindowManagerShell: onTransitionReady android.os.BinderProxy@b4c32f8: {id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@ebad6be} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xf67cdc3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7ef831f} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x7b63640 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-02 12:04:13.650   874   915 V WindowManagerShell: Playing animation for (#8)android.os.BinderProxy@b4c32f8@0
+12-02 12:04:13.650   874   915 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@82ce687
+12-02 12:04:13.650   874   915 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@cc579b4
+12-02 12:04:13.650   874   915 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@61d9dd
+12-02 12:04:13.650   874   915 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@7f94952
+12-02 12:04:13.651   874   915 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-02 12:04:13.651   874   915 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@e76423
+12-02 12:04:13.651   874   915 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@91a7d20
+12-02 12:04:13.651   874   915 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@92736d9
+12-02 12:04:13.651   874   915 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@ebad6be} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xf67cdc3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7ef831f} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x7b63640 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-02 12:04:13.651   874   915 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3e8766c, appThread = android.app.IApplicationThread$Stub$Proxy@1978435, debugName = QuickstepLaunchHome }}
+12-02 12:04:13.651   874   915 V WindowManagerShell:  Delegate animation for #8 to null
+12-02 12:04:13.651   874   915 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@3fa4b4c
+12-02 12:04:13.651   874   915 V WindowManagerShell: start default transition animation, info = {id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@ebad6be} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xf67cdc3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7ef831f} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x7b63640 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-02 12:04:13.652   874   915 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@413323b animAttr=0x13 type=OPEN isEntrance=false
+12-02 12:04:13.652   874   915 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@8f8b717 animAttr=0x12 type=OPEN isEntrance=true
+12-02 12:04:13.652   874   915 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@3fa4b4c
+12-02 12:04:13.653   533   550 V WindowManager: Sent Transition #8 createdAt=12-02 12:04:13.224 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=nl.student4tech.ravedar/.MainActivity } baseActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} topActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} origActivity=null realActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} numActivities=1 lastActiveTime=36775 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8363765 Task{549811e #8 type=standard A=10141:nl.student4tech.ravedar}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{1148c3a nl.student4tech.ravedar.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-02 12:04:13.653   533   550 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 12:04:13.653   533   550 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8363765 Task{549811e #8 type=standard A=10141:nl.student4tech.ravedar}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xb0056cf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{75590eb Task{e54689c #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xcf51e93 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-02 12:04:13.667   874   915 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#8)android.os.BinderProxy@b4c32f8@0
+12-02 12:04:13.671   533   550 V WindowManager: Finish Transition #8: created at 12-02 12:04:13.224 collect-started=0.037ms request-sent=4.105ms started=5.888ms ready=123.544ms sent=424.469ms finished=445.988ms
+12-02 12:04:13.679   874   915 V WindowManagerShell: Track 0 became idle
+12-02 12:04:13.679   874   915 V WindowManagerShell: All active transition animations finished
+12-02 12:04:13.709   533  1855 D CoreBackPreview: Window{9d7e4e1 u0 nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8413263, mPriority=0, mIsAnimationCallback=false}
+12-02 12:04:13.716  2545  2574 I ExpoModulesCore: ✅ AppContext was initialized
+12-02 12:04:13.750   416   430 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10141 pid=2545
+12-02 12:04:13.750   416   430 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10141 => denied (817 us)
+12-02 12:04:13.750   416  1211 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10141 pid=0
+12-02 12:04:13.750   416  1211 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10141 => denied (1322 us)
+12-02 12:04:13.750   416  1211 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10141 pid=0
+12-02 12:04:13.750   416  1211 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10141 => denied (70 us)
+12-02 12:04:13.750   416  1211 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10141 pid=0
+12-02 12:04:13.750   416  1211 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10141 => denied (89 us)
+12-02 12:04:13.753   416   430 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10141 pid=2545
+12-02 12:04:13.753   416   430 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10141 => denied (3425 us)
+12-02 12:04:13.773  2545  2569 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-02 12:04:13.775  2545  2574 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Loading JS Bundle
+12-02 12:04:13.777  2545  2574 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): DevSupportManager.onNewReactContextCreated()
+12-02 12:04:13.777  2545  2574 W unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Execute
+12-02 12:04:13.958   874   960 D EGL_emulation: app_time_stats: avg=445.04ms min=6.48ms max=2355.91ms count=6
+12-02 12:04:13.981   874   960 D EGL_emulation: app_time_stats: avg=1608.99ms min=381.40ms max=2836.58ms count=2
+12-02 12:04:13.995  2545  2575 W BridgelessReactContext: [WARNING] Bridgeless doesn't support CatalystInstance. Accessing an API that's not part of the new architecture is not encouraged usage.
+12-02 12:04:13.998  2545  2575 I ExpoModulesCore: ✅ JSI interop was installed
+12-02 12:04:14.002  2545  2575 W ExpoModulesV2: expo.modules.haptics.arguments.NotificationType does not implement io.github.expo.modules.v2.Enumerable. It crosses to JavaScript here, but R8 keeps an enum's entries and its property only when it does, so a release build may fail on it or send its entry names instead
+12-02 12:04:14.003  2545  2575 W ExpoModulesV2: expo.modules.haptics.arguments.ImpactStyle does not implement io.github.expo.modules.v2.Enumerable. It crosses to JavaScript here, but R8 keeps an enum's entries and its property only when it does, so a release build may fail on it or send its entry names instead
+12-02 12:04:14.003  2545  2575 W ExpoModulesV2: expo.modules.haptics.arguments.HapticType does not implement io.github.expo.modules.v2.Enumerable. It crosses to JavaScript here, but R8 keeps an enum's entries and its property only when it does, so a release build may fail on it or send its entry names instead
+12-02 12:04:14.003  2545  2575 I ExpoModulesCore: ✅ Expo Modules v2 installed 1 module(s) on globalThis.expo.modules
+12-02 12:04:14.181     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-02 12:04:14.007   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-02 12:04:14.007  2545  2569 I Gralloc4: mapper 4.x is not supported
+12-02 12:04:14.011  2545  2587 W GooglePlayServicesUtil: nl.student4tech.ravedar requires the Google Play Store, but it is missing.
+12-02 12:04:14.013  2545  2587 W GoogleApiManager: The service for com.google.android.gms.internal.location.zzda is not available: ConnectionResult{statusCode=SERVICE_INVALID, resolution=null, message=null}
+12-02 12:04:14.034  2545  2587 W GooglePlayServicesUtil: nl.student4tech.ravedar requires the Google Play Store, but it is missing.
+12-02 12:04:14.035  2545  2587 W GoogleApiManager: The service for com.google.android.gms.internal.location.zzda is not available: ConnectionResult{statusCode=SERVICE_INVALID, resolution=null, message=null}
+12-02 12:04:14.035  2545  2575 I ExpoModulesCore: ✅ Constants were exported
+12-02 12:04:14.035  2545  2587 W GooglePlayServicesUtil: nl.student4tech.ravedar requires the Google Play Store, but it is missing.
+12-02 12:04:14.035  2545  2587 W GoogleApiManager: The service for com.google.android.gms.internal.location.zzda is not available: ConnectionResult{statusCode=SERVICE_INVALID, resolution=null, message=null}
+12-02 12:04:14.052  2545  2575 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10141; state: ENABLED
+12-02 12:04:14.058  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenFooterManager
+12-02 12:04:14.060  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.uimanager.LayoutShadowNode
+12-02 12:04:14.061  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class expo.modules.kotlin.views.GroupViewManagerWrapper
+12-02 12:04:14.062  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenContainerViewManager
+12-02 12:04:14.064  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ModalScreenViewManager
+12-02 12:04:14.066  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewManager
+12-02 12:04:14.067  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewShadowNode
+12-02 12:04:14.068  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.safearea.SafeAreaViewManager
+12-02 12:04:14.068  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenViewManager
+12-02 12:04:14.068  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class expo.modules.kotlin.views.SimpleViewManagerWrapper
+12-02 12:04:14.070  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.reanimated.view.REASharedTransitionBoundaryManager
+12-02 12:04:14.073  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackViewManager
+12-02 12:04:14.073  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.stack.header.config.StackHeaderConfigViewManager
+12-02 12:04:14.078  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaProviderManager
+12-02 12:04:14.081  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.SearchBarManager
+12-02 12:04:14.081  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.tabs.host.TabsHostViewManager
+12-02 12:04:14.082  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.stack.header.subview.StackHeaderSubviewViewManager
+12-02 12:04:14.083  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.webview.RNCWebViewManager
+12-02 12:04:14.084  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.scrollviewmarker.ScrollViewMarkerViewManager
+12-02 12:04:14.087  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackHeaderConfigViewManager
+12-02 12:04:14.087  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.modals.formsheet.FormSheetContentWrapperViewManager
+12-02 12:04:14.088  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenContentWrapperManager
+12-02 12:04:14.088  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.stack.host.StackHostViewManager
+12-02 12:04:14.088  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackHeaderSubviewManager
+12-02 12:04:14.089  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.stack.screen.StackScreenViewManager
+12-02 12:04:14.090  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.modals.formsheet.FormSheetHostViewManager
+12-02 12:04:14.090  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.tabs.screen.TabsScreenViewManager
+12-02 12:04:14.111  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.gesturehandler.react.RNGestureHandlerButtonViewManager
+12-02 12:04:14.114  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.safeareaview.ReactSafeAreaViewManager
+12-02 12:04:14.116  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+12-02 12:04:14.117  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.gesturehandler.react.RNGestureHandlerDetectorViewManager
+12-02 12:04:14.118  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+12-02 12:04:14.120  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+12-02 12:04:14.121  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+12-02 12:04:14.124  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+12-02 12:04:14.126  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+12-02 12:04:14.127  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.unimplementedview.ReactUnimplementedViewManager
+12-02 12:04:14.129  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+12-02 12:04:14.131  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.view.ReactViewManager
+12-02 12:04:14.132  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+12-02 12:04:14.134  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+12-02 12:04:14.135  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+12-02 12:04:14.137  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+12-02 12:04:14.139  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.SelectableTextViewManager
+12-02 12:04:14.140  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.gesturehandler.react.RNGestureHandlerRootViewManager
+12-02 12:04:14.141  2545  2575 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.virtual.view.ReactVirtualViewManager
+12-02 12:04:14.164  2545  2575 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10141; state: ENABLED
+12-02 12:04:14.164  2545  2575 I ReactNativeJS: Running "main"
+12-02 12:04:14.207   533  1855 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10141 pid=0
+12-02 12:04:14.208   533  1855 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10141 => denied (210 us)
+12-02 12:04:14.208   533  1855 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10141 pid=0
+12-02 12:04:14.208   533  1855 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10141 => denied (28 us)
+12-02 12:04:14.208   533  1855 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10141 pid=0
+12-02 12:04:14.208   533  1855 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10141 => denied (17 us)
+12-02 12:04:14.211   533   550 I ActivityTaskManager: Displayed nl.student4tech.ravedar/.MainActivity for user 0: +990ms
+12-02 12:04:14.231  2545  2545 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+12-02 12:04:14.231  2545  2545 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Executing ReactInstanceEventListeners
+12-02 12:04:14.233   874   946 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e4490e6
+12-02 12:04:14.233   533  1855 D CoreBackPreview: Window{42e3683 u0 Splash Screen nl.student4tech.ravedar EXITING}: Setting back callback null
+12-02 12:04:14.234   533  1855 W InputManager-JNI: Input channel object '42e3683 Splash Screen nl.student4tech.ravedar (client)' was disposed without first being removed with the input manager!
+12-02 12:04:14.252  1149  1186 I ImeTracker: com.android.launcher3:cbfeb2d7: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-02 12:04:14.253   533  1855 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10141; state: ENABLED
+12-02 12:04:14.254   533  1855 I ImeTracker: nl.student4tech.ravedar:8875bee: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-02 12:04:14.254   533  1855 I ImeTracker: nl.student4tech.ravedar:8875bee: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-02 12:04:14.256  2545  2559 I OpenGLRenderer: Davey! duration=800ms; Flags=1, FrameTimelineVsyncId=3423, IntendedVsync=36971922166, Vsync=37238588822, InputEventId=0, HandleInputStart=37252877651, AnimationStart=37252878317, PerformTraversalsStart=37252990462, DrawStart=37578682841, FrameDeadline=36988588832, FrameInterval=37249263591, FrameStartTime=16666666, SyncQueued=37583112863, SyncStart=37583474611, IssueDrawCommandsStart=37584241389, SwapBuffers=37599453332, FrameCompleted=37772442549, DequeueBufferDuration=21703, QueueBufferDuration=240677, GpuCompleted=37772442549, SwapBuffersCompleted=37754010341, DisplayPresentTime=0, CommandSubmissionCompleted=37599453332, 
+12-02 12:04:14.260   533  1854 W InputMethodManagerService: Ignoring hideSoftInput of uid 10112 : com.android.internal.inputmethod.IInputMethodClient$Stub$Proxy@590c0a8
+12-02 12:04:14.260   533  1854 I ImeTracker: com.android.launcher3:cbfeb2d7: onCancelled at PHASE_SERVER_CLIENT_FOCUSED
+12-02 12:04:14.384   533   624 D ActivityManager: freezing 1636 com.android.music
+12-02 12:04:14.403  2545  2545 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10141; state: ENABLED
+12-02 12:04:14.421  2545  2575 W ExpoModulesCore: Introspectable data is missing for class expo.modules.location.records.LocationTaskOptions. Falling back to reflection-based conversion, which may have performance implications. To fix this, ensure that the Record class is properly annotated with expo.modules.kotlin.types.Introspectable and that the necessary metadata is available at runtime.
+12-02 12:04:14.461  2545  2602 I WebViewFactory: Loading com.android.webview version 113.0.5672.136 (code 567263606)
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10131; state: DISABLED
+12-02 12:04:14.462   533  1854 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10131; state: DISABLED
+12-02 12:04:14.467   533  1854 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10131; state: ENABLED
+12-02 12:04:14.469   533  1854 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10131; state: DISABLED
+12-02 12:04:14.469   533  1854 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10131; state: DISABLED
+12-02 12:04:14.479   533  1854 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+12-02 12:04:14.482  2545  2602 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-02 12:04:14.482  2545  2602 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/product/lib64:/system/product/lib64
+12-02 12:04:14.483   533  1854 I ActivityTaskManager: START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.android.permissioncontroller cmp=com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10141 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-02 12:04:14.483  2545  2602 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-02 12:04:14.488   874   915 V WindowManagerShell: Transition requested: android.os.BinderProxy@9f9fc88 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=nl.student4tech.ravedar/.MainActivity } baseActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} topActivity=ComponentInfo{com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} numActivities=2 lastActiveTime=38025 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3922621} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{b5e7a46 com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-02 12:04:14.507  2545  2602 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=1 isBundle=false multiprocess=true packageId=2
+12-02 12:04:14.510   416   416 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-02 12:04:14.542  2545  2602 I cr_LibraryLoader: Successfully loaded native library
+12-02 12:04:14.543  2545  2602 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-02 12:04:14.556  2545  2608 I cr_VariationsUtils: Failed reading seed file "/data/user/0/nl.student4tech.ravedar/app_webview/variations_seed_new"
+12-02 12:04:14.556  2545  2608 I cr_VariationsUtils: Failed reading seed file "/data/user/0/nl.student4tech.ravedar/app_webview/variations_seed"
+12-02 12:04:14.557  2545  2608 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-02 12:04:14.563   533   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10103; state: ENABLED
+12-02 12:04:14.577  2545  2545 W unknown:BridgelessReact: ReactHost{0}.onUserLeaveHint(activity)
+12-02 12:04:14.578  2545  2545 W unknown:BridgelessReact: ReactHost{0}.onHostPause(activity)
+12-02 12:04:14.578  2545  2545 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostPause()
+12-02 12:04:14.577   350   350 D Zygote  : Forked child process 2611
+12-02 12:04:14.578   533   562 I ActivityManager: Start proc 2611:com.android.webview:webview_service/u0a103 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-02 12:04:14.622   877   877 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10131; state: ENABLED
+12-02 12:04:14.624   877   877 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10131; state: ENABLED
+12-02 12:04:14.628  2611  2611 I webview_service: Using CollectorTypeCC GC.
+12-02 12:04:14.628  2611  2611 W webview_service: Unexpected CPU variant for x86: x86_64.
+12-02 12:04:14.628  2611  2611 W webview_service: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-02 12:04:14.635  2611  2611 E webview_service: Not starting debugger since process cannot load the jdwp agent.
+12-02 12:04:14.653   533  2356 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10103; state: DISABLED
+12-02 12:04:14.653   533  2356 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10103; state: DISABLED
+12-02 12:04:14.656   533  2356 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+12-02 12:04:14.672   874   874 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-02 12:04:14.672  1596  1596 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10072; state: ENABLED
+12-02 12:04:14.673  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-02 12:04:14.673  2611  2611 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10103; state: ENABLED
+12-02 12:04:14.673  2611  2611 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10103; state: ENABLED
+12-02 12:04:14.681   533   616 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10103; state: ENABLED
+12-02 12:04:14.701   533  1854 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10103; state: ENABLED
+12-02 12:04:14.710   877   877 W LOTTIE  : Animation contains merge paths. Merge paths are only supported on KitKat+ and must be manually enabled by calling enableMergePathsForKitKatAndAbove().
+12-02 12:04:14.716  2611  2611 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10103; state: ENABLED
+12-02 12:04:14.719  2611  2611 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-02 12:04:14.719  2611  2611 D nativeloader: Configuring product-clns-6 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.webview:/product/lib64:/system/product/lib64
+12-02 12:04:14.719  2611  2611 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-02 12:04:14.732   877   877 W LOTTIE  : Animation contains merge paths but they are disabled.
+12-02 12:04:14.755  2611  2611 V GraphicsEnvironment: Currently set values for:
+12-02 12:04:14.756  2611  2611 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-02 12:04:14.756  2611  2611 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-02 12:04:14.761  2611  2611 V GraphicsEnvironment: ANGLE GameManagerService for com.android.webview: false
+12-02 12:04:14.761  2611  2611 V GraphicsEnvironment: com.android.webview is not listed in per-application setting
+12-02 12:04:14.761  2611  2611 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-02 12:04:14.790  2611  2611 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_service
+12-02 12:04:14.792   349  2635 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10141 0}
+12-02 12:04:14.793   349  2636 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-02 12:04:14.794   349  2637 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 12:04:14.795   877   877 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10131; state: DISABLED
+12-02 12:04:14.797   533   547 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10103. pid: 2611
+12-02 12:04:14.797   533  1855 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10131; state: DISABLED
+12-02 12:04:14.797   533  1855 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10131; state: DISABLED
+12-02 12:04:14.804   349  2637 I resolv  : res_nsend: used send_dg 107 terrno: 0
+12-02 12:04:14.805   349  2637 I resolv  : doQuery: rcode=0, ancount=4, return value=107
+12-02 12:04:14.806   349  2636 I resolv  : res_nsend: used send_dg 155 terrno: 0
+12-02 12:04:14.806   349  2636 I resolv  : doQuery: rcode=0, ancount=4, return value=155
+12-02 12:04:14.812  2545  2602 D TrafficStats: tagSocket(112) with statsTag=0xffffffff, statsUid=-1
+12-02 12:04:14.828   533  1854 D CoreBackPreview: Window{e22865a u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@58b30bd, mPriority=0, mIsAnimationCallback=false}
+12-02 12:04:14.831   416   583 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10131 pid=0
+12-02 12:04:14.831   416   583 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10131 => denied (189 us)
+12-02 12:04:14.831   416   431 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10131 pid=877
+12-02 12:04:14.831   416   431 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10131 => denied (581 us)
+12-02 12:04:14.831   416   583 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10131 pid=0
+12-02 12:04:14.831   416   583 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10131 => denied (602 us)
+12-02 12:04:14.831   416   431 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10131 pid=877
+12-02 12:04:14.831   416   431 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10131 => denied (155 us)
+12-02 12:04:14.832   416   431 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10131 pid=877
+12-02 12:04:14.832   416   431 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10131 => denied (140 us)
+12-02 12:04:14.837   533  2357 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10131 pid=0
+12-02 12:04:14.837   533  2357 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10131 => denied (98 us)
+12-02 12:04:14.837   533  2357 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10131 pid=0
+12-02 12:04:14.837   533  2357 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10131 => denied (25 us)
+12-02 12:04:14.837   533  2357 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10131 pid=0
+12-02 12:04:14.837   533  2357 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10131 => denied (15 us)
+12-02 12:04:14.842   874   915 V WindowManagerShell: onTransitionReady android.os.BinderProxy@9f9fc88: {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{f0e4df9 u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity)/@0x89f9407 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-02 12:04:14.842   874   915 V WindowManagerShell: Playing animation for (#9)android.os.BinderProxy@9f9fc88@0
+12-02 12:04:14.842   874   915 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@82ce687
+12-02 12:04:14.842   874   915 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@cc579b4
+12-02 12:04:14.842   874   915 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@61d9dd
+12-02 12:04:14.842   874   915 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@7f94952
+12-02 12:04:14.842   874   915 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-02 12:04:14.842   874   915 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@e76423
+12-02 12:04:14.842   874   915 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@91a7d20
+12-02 12:04:14.842   874   915 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@92736d9
+12-02 12:04:14.842   874   915 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{f0e4df9 u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity)/@0x89f9407 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-02 12:04:14.842   874   915 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3e8766c, appThread = android.app.IApplicationThread$Stub$Proxy@1978435, debugName = QuickstepLaunchHome }}
+12-02 12:04:14.843   874   915 V WindowManagerShell:  Delegate animation for #9 to null
+12-02 12:04:14.843   874   915 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@3fa4b4c
+12-02 12:04:14.843   874   915 V WindowManagerShell: start default transition animation, info = {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{f0e4df9 u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity)/@0x89f9407 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-02 12:04:14.843   874   915 V WindowManagerShell: loadAnimation: anim=null animAttr=0x4 type=OPEN isEntrance=true
+12-02 12:04:14.844   874   915 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#9)android.os.BinderProxy@9f9fc88@0
+12-02 12:04:14.845   416   583 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10131 pid=0
+12-02 12:04:14.845   416   583 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10131 => denied (13508 us)
+12-02 12:04:14.846   533   550 I ActivityTaskManager: Displayed com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity for user 0: +383ms
+12-02 12:04:14.846   533   550 V WindowManager: Sent Transition #9 createdAt=12-02 12:04:14.468 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=nl.student4tech.ravedar/.MainActivity } baseActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} topActivity=ComponentInfo{com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity} numActivities=2 lastActiveTime=38025 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8363765 Task{549811e #8 type=standard A=10141:nl.student4tech.ravedar}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{b675bfe com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-02 12:04:14.846   533   550 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 12:04:14.846   533   550 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{f0e4df9 u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity)/@0x44b86b2 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-02 12:04:14.852   533   550 V WindowManager: Finish Transition #9: created at 12-02 12:04:14.468 collect-started=0.037ms request-sent=11.435ms started=20.058ms ready=114.313ms sent=371.228ms finished=380.254ms
+12-02 12:04:14.853   874   915 V WindowManagerShell: Track 0 became idle
+12-02 12:04:14.853   874   915 V WindowManagerShell: All active transition animations finished
+12-02 12:04:14.853   874   915 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@3fa4b4c
+12-02 12:04:14.853   874   915 V WindowManagerShell: Track 0 became idle
+12-02 12:04:14.853   874   915 V WindowManagerShell: All active transition animations finished
+12-02 12:04:14.854   874   915 V WindowManagerShell: Transition requested: android.os.BinderProxy@7f7f4d2 TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-02 12:04:14.868   533   553 D OomAdjuster: Not killing cached processes
+12-02 12:04:14.869   874   915 V WindowManagerShell: onTransitionReady android.os.BinderProxy@7f7f4d2: {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{f0e4df9 u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity)/@0xd9769a3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-02 12:04:14.869   874   915 V WindowManagerShell: Playing animation for (#10)android.os.BinderProxy@7f7f4d2@0
+12-02 12:04:14.870   874   915 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@82ce687
+12-02 12:04:14.870   874   915 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@cc579b4
+12-02 12:04:14.870   874   915 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@61d9dd
+12-02 12:04:14.870   874   915 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@7f94952
+12-02 12:04:14.870   874   915 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-02 12:04:14.870   874   915 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@e76423
+12-02 12:04:14.870   874   915 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@91a7d20
+12-02 12:04:14.870   874   915 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@92736d9
+12-02 12:04:14.870   874   915 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{f0e4df9 u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity)/@0xd9769a3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-02 12:04:14.870   874   915 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3e8766c, appThread = android.app.IApplicationThread$Stub$Proxy@1978435, debugName = QuickstepLaunchHome }}
+12-02 12:04:14.870   874   915 V WindowManagerShell:  Delegate animation for #10 to null
+12-02 12:04:14.870   874   915 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@3fa4b4c
+12-02 12:04:14.870   874   915 V WindowManagerShell: start default transition animation, info = {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{f0e4df9 u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity)/@0xd9769a3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-02 12:04:14.870   874   915 V WindowManagerShell: loadAnimation: anim=null animAttr=0x7 type=CLOSE isEntrance=false
+12-02 12:04:14.870   874   915 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#10)android.os.BinderProxy@7f7f4d2@0
+12-02 12:04:14.871   533   550 V WindowManager: Sent Transition #10 createdAt=12-02 12:04:14.853 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-02 12:04:14.871   533   550 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 12:04:14.871   533   550 V WindowManager:     info={id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{f0e4df9 u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity)/@0x44b86b2 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-02 12:04:14.876   416   416 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-02 12:04:14.880   533   550 V WindowManager: Finish Transition #10: created at 12-02 12:04:14.853 collect-started=0.023ms request-sent=0.077ms started=2.0ms ready=13.993ms sent=15.832ms finished=21.287ms
+12-02 12:04:14.898   874   915 V WindowManagerShell: Track 0 became idle
+12-02 12:04:14.898   874   915 V WindowManagerShell: All active transition animations finished
+12-02 12:04:14.898   874   915 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@3fa4b4c
+12-02 12:04:14.898   874   915 V WindowManagerShell: Track 0 became idle
+12-02 12:04:14.898   874   915 V WindowManagerShell: All active transition animations finished
+12-02 12:04:14.926   877   877 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2803349
+12-02 12:04:14.926   533  1855 D CoreBackPreview: Window{e22865a u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}: Setting back callback null
+12-02 12:04:14.927   533  2357 W InputManager-JNI: Input channel object 'e22865a com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (client)' was disposed without first being removed with the input manager!
+12-02 12:04:15.230   533   624 D ActivityManager: freezing 1635 com.android.sdksetup
+12-02 12:04:15.381  2545  2569 D EGL_emulation: app_time_stats: avg=391.09ms min=71.34ms max=1021.72ms count=3
+12-02 12:04:15.390  2545  2545 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+12-02 12:04:15.485  2545  2559 I OpenGLRenderer: Davey! duration=950ms; Flags=0, FrameTimelineVsyncId=3711, IntendedVsync=37988588792, Vsync=38021922124, InputEventId=0, HandleInputStart=38031051273, AnimationStart=38031052063, PerformTraversalsStart=38114015289, DrawStart=38116110021, FrameDeadline=38005255458, FrameInterval=38031019507, FrameStartTime=16666666, SyncQueued=38123537908, SyncStart=38123568407, IssueDrawCommandsStart=38123693352, SwapBuffers=38869951438, FrameCompleted=38939186815, DequeueBufferDuration=35706, QueueBufferDuration=352633, GpuCompleted=38939186815, SwapBuffersCompleted=38931142759, DisplayPresentTime=0, CommandSubmissionCompleted=38869951438, 
+12-02 12:04:15.537  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-02 12:04:15.649  2545  2545 D CompatibilityChangeReporter: Compat change id reported: 78294732; UID 10141; state: ENABLED
+12-02 12:04:15.649  2545  2545 W unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+12-02 12:04:15.649  2545  2545 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+12-02 12:04:15.674  2611  2656 I cr_VariationsUtils: Scheduling seed download job
+12-02 12:04:15.674  2611  2656 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10103; state: ENABLED
+12-02 12:04:15.674  2611  2656 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10103; state: ENABLED
+12-02 12:04:15.679   533  2339 D CompatibilityChangeReporter: Compat change id reported: 271850009; UID 10103; state: ENABLED
+12-02 12:04:15.679   533  2339 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10103; state: ENABLED
+12-02 12:04:15.679   533  2339 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10103; state: ENABLED
+12-02 12:04:15.680   533  2339 D ConnectivityService: requestNetwork for uid/pid:1000/533 asUid: 10103 activeRequest: null callbackRequest: 51 [NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-02 12:04:15.688  2545  2559 I OpenGLRenderer: Davey! duration=841ms; Flags=0, FrameTimelineVsyncId=3765, IntendedVsync=38138588786, Vsync=38921922088, InputEventId=0, HandleInputStart=38938474958, AnimationStart=38938475595, PerformTraversalsStart=38938509692, DrawStart=38938728335, FrameDeadline=39205255410, FrameInterval=38937971587, FrameStartTime=16666666, SyncQueued=38941993863, SyncStart=39184897827, IssueDrawCommandsStart=39184992340, SwapBuffers=39187140590, FrameCompleted=39222863914, DequeueBufferDuration=7151786, QueueBufferDuration=261707, GpuCompleted=39222863914, SwapBuffersCompleted=39222605939, DisplayPresentTime=0, CommandSubmissionCompleted=39187140590, 
+12-02 12:04:15.691   533   804 D ConnectivityService: NetReassign [52 : null → 101] [c 0] [a 0] [i 4]
+12-02 12:04:15.691   533   797 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-02 12:04:15.691   533   797 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-02 12:04:15.691   533   797 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-02 12:04:15.691   533   797 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-02 12:04:15.697  2611  2634 I cr_VariationsUtils: Downloading new seed
+12-02 12:04:15.699   349  2657 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10103 0}
+12-02 12:04:15.700   349  2659 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 12:04:15.700   349  2658 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-02 12:04:15.712  2545  2587 W GooglePlayServicesUtil: nl.student4tech.ravedar requires the Google Play Store, but it is missing.
+12-02 12:04:15.712  2545  2587 W GoogleApiManager: The service for com.google.android.gms.internal.location.zzda is not available: ConnectionResult{statusCode=SERVICE_INVALID, resolution=null, message=null}
+12-02 12:04:15.714   533  2357 I ImeTracker: nl.student4tech.ravedar:521c1f71: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-02 12:04:15.714   533  2357 I ImeTracker: nl.student4tech.ravedar:521c1f71: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-02 12:04:15.730   349  2659 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-02 12:04:15.730   349  2659 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-02 12:04:15.739   349  2658 I resolv  : res_nsend: used send_dg 75 terrno: 0
+12-02 12:04:15.739   349  2658 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-02 12:04:15.740  2611  2634 D TrafficStats: tagSocket(61) with statsTag=0xffffffff, statsUid=-1
+12-02 12:04:15.743   533   552 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-02 12:04:15.757   533   547 D ConnectivityService: requestNetwork for uid/pid:10141/2545 activeRequest: null callbackRequest: 53 [NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-02 12:04:15.758   533   797 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]
+12-02 12:04:15.758   533   797 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]
+12-02 12:04:15.758   533   804 D ConnectivityService: NetReassign [54 : null → 101] [c 0] [a 0] [i 0]
+12-02 12:04:15.758   533   797 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]
+12-02 12:04:15.758   533   797 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]
+12-02 12:04:15.816  2545  2587 W GooglePlayServicesUtil: nl.student4tech.ravedar requires the Google Play Store, but it is missing.
+12-02 12:04:15.816  2545  2587 W GoogleApiManager: The service for com.google.android.gms.internal.location.zzda is not available: ConnectionResult{statusCode=SERVICE_INVALID, resolution=null, message=null}
+12-02 12:04:15.817  2545  2587 W GooglePlayServicesUtil: nl.student4tech.ravedar requires the Google Play Store, but it is missing.
+12-02 12:04:15.817  2545  2587 W GoogleApiManager: The service for com.google.android.gms.internal.location.zzda is not available: ConnectionResult{statusCode=SERVICE_INVALID, resolution=null, message=null}
+12-02 12:04:15.836   349  2669 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10141 0}
+12-02 12:04:15.836   349  2670 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10141 0}
+12-02 12:04:15.837   349  2672 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 12:04:15.837   349  2674 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 12:04:15.837   349  2674 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-02 12:04:15.837   349  2673 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-02 12:04:15.838   349  2671 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-02 12:04:15.838   349  2671 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-02 12:04:15.878  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-02 12:04:15.888  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-02 12:04:15.903   533   547 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10103; state: ENABLED
+12-02 12:04:15.912  2611  2634 I cr_VariationsSeedFetch: Fetched first run seed in 215 ms
+12-02 12:04:15.918  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-02 12:04:15.935  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-02 12:04:15.938  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-02 12:04:15.949   349  2673 I resolv  : res_nsend: used send_dg 146 terrno: 0
+12-02 12:04:15.949   349  2673 I resolv  : doQuery: rcode=0, ancount=3, return value=146
+12-02 12:04:15.949   349  2671 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7ae997de5650
+12-02 12:04:15.949   349  2671 I resolv  : doQuery: rcode=0, ancount=3, return value=146
+12-02 12:04:15.965  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-02 12:04:15.966   349  2672 I resolv  : res_nsend: used send_dg 122 terrno: 0
+12-02 12:04:15.966   349  2672 I resolv  : doQuery: rcode=0, ancount=3, return value=122
+12-02 12:04:15.966   349  2674 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7ae997de6610
+12-02 12:04:15.966   349  2674 I resolv  : doQuery: rcode=0, ancount=3, return value=122
+12-02 12:04:15.967  2545  2668 D TrafficStats: tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+12-02 12:04:15.968  2545  2667 D TrafficStats: tagSocket(129) with statsTag=0xffffffff, statsUid=-1
+12-02 12:04:16.049   533   624 D ActivityManager: freezing 1451 com.android.carrierconfig
+12-02 12:04:16.283   533  1964 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-02 12:04:16.298  2545  2595 I OpenGLRenderer: Davey! duration=784ms; Flags=0, FrameTimelineVsyncId=4044, IntendedVsync=38955255420, Vsync=39255255408, InputEventId=0, HandleInputStart=39262901767, AnimationStart=39262902892, PerformTraversalsStart=39352879824, DrawStart=39353089493, FrameDeadline=39255255408, FrameInterval=39261679712, FrameStartTime=16666666, SyncQueued=39358596246, SyncStart=39358653106, IssueDrawCommandsStart=39358827686, SwapBuffers=39669327723, FrameCompleted=39740024498, DequeueBufferDuration=10019, QueueBufferDuration=3187714, GpuCompleted=39740024498, SwapBuffersCompleted=39734297428, DisplayPresentTime=0, CommandSubmissionCompleted=39669327723, 
+12-02 12:04:16.306  2545  2545 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10141; state: ENABLED
+12-02 12:04:16.403  2545  2569 D EGL_emulation: app_time_stats: avg=200.38ms min=33.34ms max=511.63ms count=5
+12-02 12:04:16.501  2545  2697 D TrafficStats: tagSocket(93) with statsTag=0xffffffff, statsUid=-1
+12-02 12:04:16.527  2545  2699 D TrafficStats: tagSocket(125) with statsTag=0xffffffff, statsUid=-1
+12-02 12:04:16.753   349  2701 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10141 0}
+12-02 12:04:16.754   349  2703 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 12:04:16.754   349  2702 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-02 12:04:16.759  2545  2665 D ExifInterface: No image meets the size requirements of a thumbnail image.
+12-02 12:04:16.779   349  2702 I resolv  : res_nsend: used send_dg 120 terrno: 0
+12-02 12:04:16.780   349  2702 I resolv  : doQuery: rcode=0, ancount=3, return value=120
+12-02 12:04:16.804   349  2703 I resolv  : res_nsend: used send_dg 84 terrno: 0
+12-02 12:04:16.804   349  2703 I resolv  : doQuery: rcode=0, ancount=3, return value=84
+12-02 12:04:16.806  2545  2668 D TrafficStats: tagSocket(101) with statsTag=0xffffffff, statsUid=-1
+12-02 12:04:16.812  2545  2666 D ExifInterface: No image meets the size requirements of a thumbnail image.
+12-02 12:04:16.866  2545  2698 D ExifInterface: No image meets the size requirements of a thumbnail image.
+12-02 12:04:16.883  2545  2696 D ExifInterface: No image meets the size requirements of a thumbnail image.
+12-02 12:04:16.886   533   624 D ActivityManager: freezing 1354 com.android.cellbroadcastreceiver
+12-02 12:04:17.005   415   422 W GpuWork : Failed to attach bpf program to power/gpu_work_period tracepoint [2(No such file or directory)]
+12-02 12:04:17.423     0     0 I servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+12-02 12:04:17.237  2501  2501 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-02 12:04:17.237  2501  2501 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-02 12:04:17.239  2501  2501 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-02 12:04:17.425     0     0 I servicemanager: Unregistering artd
+12-02 12:04:17.426     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-02 12:04:17.429     0     0 I init    : Service 'artd' (pid 2501) exited with status 0 oneshot service took 5.857000 seconds in background
+12-02 12:04:17.431     0     0 I init    : Sending signal 9 to service 'artd' (pid 2501) process group...
+12-02 12:04:17.432     0     0 I libprocessgroup: Successfully killed process cgroup uid 1082 pid 2501 in 0ms
+12-02 12:04:17.555   533   624 D ActivityManager: freezing 1723 com.android.printspooler
+12-02 12:04:17.855   533   624 D ActivityManager: freezing 1878 com.android.carrierdefaultapp
+12-02 12:04:19.402  1101  1101 D CarrierSvcBindHelper: onPackageModified: com.android.statementservice
+12-02 12:04:19.402  1101  1101 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 12:04:19.402   877  1009 I PermissionControllerServiceImpl: Updating user sensitive for uid 10059
+12-02 12:04:19.403  1072  1072 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-02 12:04:19.403   874   874 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-02 12:04:19.404  1072  1072 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-02 12:04:19.405   533   635 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-02 12:04:19.407   877  1009 I PermissionControllerServiceImpl: Updating user sensitive for uid 10132
+12-02 12:04:19.407  1072  1072 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-02 12:04:19.408   874   874 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-02 12:04:19.408   533   560 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-02 12:04:19.410   533   560 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-02 12:04:19.412  1072  1072 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-02 12:04:19.412   533   635 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-02 12:04:19.412  1101  1359 D ImsResolver: maybeAddedImsService, packageName: com.android.statementservice
+12-02 12:04:19.413   874   959 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-02 12:04:19.418  1101  1101 D CarrierSvcBindHelper: onPackageModified: com.android.rkpdapp
+12-02 12:04:19.418  1101  1101 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 12:04:19.418   874   959 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-02 12:04:19.419   874   959 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-02 12:04:19.420   874   959 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-02 12:04:19.420   874   959 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-02 12:04:19.421   874   959 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-02 12:04:19.421   874   959 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-02 12:04:19.421   874   959 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-02 12:04:19.422   874   959 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-02 12:04:19.422   874   959 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-02 12:04:19.424  1101  1359 D ImsResolver: maybeAddedImsService, packageName: com.android.rkpdapp
+12-02 12:04:19.428   874   959 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-02 12:04:19.429   874   959 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-02 12:04:19.676  2545  2706 D ProfileInstaller: Installing profile for nl.student4tech.ravedar
+12-02 12:04:19.690   533   552 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-02 12:04:19.904   533  2356 W OverlayManager: service 'idmap' died
+12-02 12:04:20.090     0     0 I init    : Sending signal 9 to service 'idmap2d' (pid 457) process group...
+12-02 12:04:20.096     0     0 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 457 in 5ms
+12-02 12:04:20.098     0     0 I init    : Control message: Processed ctl.stop for 'idmap2d' from pid: 533 (system_server)
+12-02 12:04:20.099     0     0 I init    : Service 'idmap2d' (pid 457) received signal 9
+12-02 12:04:20.158   533   624 D ActivityManager: freezing 1912 com.android.quicksearchbox
+12-02 12:04:20.725  2545  2587 W GooglePlayServicesUtil: nl.student4tech.ravedar requires the Google Play Store, but it is missing.
+12-02 12:04:20.725  2545  2587 W GoogleApiManager: The service for com.google.android.gms.common.internal.service.zap is not available: ConnectionResult{statusCode=SERVICE_INVALID, resolution=null, message=null}
+12-02 12:04:20.725  2545  2587 W GooglePlayServicesUtil: nl.student4tech.ravedar requires the Google Play Store, but it is missing.
+12-02 12:04:20.725  2545  2587 W GoogleApiManager: The service for com.google.android.gms.common.internal.service.zap is not available: ConnectionResult{statusCode=SERVICE_INVALID, resolution=null, message=null}
+12-02 12:04:21.059   874   874 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-02 12:04:21.562  1113  1135 W ndroid.settings: Cleared Reference was only reachable from finalizer (only reported once)
+12-02 12:04:21.588   533   624 D ActivityManager: freezing 1898 com.android.externalstorage
+12-02 12:04:22.735  1518  1529 W putmethod.latin: Cleared Reference was only reachable from finalizer (only reported once)
+12-02 12:04:22.838   176  1010 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-02 12:04:22.985   533   616 D OomAdjuster: Not killing cached processes
+12-02 12:04:23.069   533   547 D WifiNl80211Manager: Scan result ready event
+12-02 12:04:23.069   533   547 D WifiNative: Scan result ready event
+12-02 12:04:23.125  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-02 12:04:23.491   533   842 I SdkSandboxManager: Reconciling sdk data package directories for 0
+12-02 12:04:24.060   874   874 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-02 12:04:24.214  1478  1493 D StrictMode: StrictMode policy violation: android.os.strictmode.SqliteObjectLeakedViolation: Finalizing a Cursor that has not been deactivated or closed. database = /data/user/0/com.android.providers.contacts/databases/contacts2.db, table = raw_contacts, query = SELECT contacts_view._id AS _id, contacts_view.display_name AS display_name, contacts_view.photo_thumb_uri AS photo_thumb_uri, data1 AS number, data2 AS type, data3 AS label, contacts_view.lookup AS lookup FROM raw_contacts JOIN view_contacts as contacts_view ON (contacts_view._id = raw_contacts.contact_id) JOIN (SELECT data_id,normalized_number FROM phone_lookup WHERE (phone_lookup.min_match = '7654321')) AS lookup ON lookup.data_id=data._id JOIN data ON data.raw_contact_id=raw_contacts._id WHERE (PHONE_NUMBERS_EQUAL(data.data1, '+15551234567', 0, 7)) ORDER BY  length(lookup.normalized_number) DESC
+12-02 12:04:24.214  1478  1493 D StrictMode: 	at android.os.StrictMode.onSqliteObjectLeaked(StrictMode.java:2222)
+12-02 12:04:24.214  1478  1493 D StrictMode: 	at android.database.sqlite.SQLiteCursor.finalize(SQLiteCursor.java:282)
+12-02 12:04:24.214  1478  1493 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:339)
+12-02 12:04:24.214  1478  1493 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:324)
+12-02 12:04:24.214  1478  1493 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:300)
+12-02 12:04:24.214  1478  1493 D StrictMode: 	at java.lang.Daemons$Daemon.run(Daemons.java:145)
+12-02 12:04:24.214  1478  1493 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-02 12:04:24.215  1478  1493 D StrictMode: StrictMode policy violation: android.os.strictmode.LeakedClosableViolation: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.os.StrictMode$AndroidCloseGuardReporter.report(StrictMode.java:1994)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at dalvik.system.CloseGuard.warnIfOpen(CloseGuard.java:336)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.database.AbstractCursor.finalize(AbstractCursor.java:531)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.database.sqlite.SQLiteCursor.finalize(SQLiteCursor.java:291)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:339)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:324)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:300)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at java.lang.Daemons$Daemon.run(Daemons.java:145)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-02 12:04:24.215  1478  1493 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'AbstractCursor.close' not called
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.database.AbstractCursor.<init>(AbstractCursor.java:227)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.database.AbstractWindowedCursor.<init>(AbstractWindowedCursor.java:39)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.database.sqlite.SQLiteCursor.<init>(SQLiteCursor.java:98)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:52)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1714)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:592)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.doQuery(ContactsProvider2.java:7543)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLocal(ContactsProvider2.java:7249)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryCorpLookupIfNecessary(ContactsProvider2.java:7728)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLookupEnterprise(ContactsProvider2.java:7867)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryPhoneLookupEnterprise(ContactsProvider2.java:7838)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLocal(ContactsProvider2.java:7172)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryDirectoryIfNecessary(ContactsProvider2.java:5883)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryInternal(ContactsProvider2.java:5728)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.query(ContactsProvider2.java:5673)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-02 12:04:24.215  1478  1493 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-02 12:04:24.602   874   874 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-02 12:04:25.925   533   624 D ActivityManager: freezing 2611 com.android.webview:webview_service
+12-02 12:04:27.063   874   874 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-02 12:04:28.017   533   625 D OomAdjuster: Not killing cached processes
+12-02 12:04:33.071   874   874 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-02 12:04:33.975   533   624 D ActivityManager: freezing 1596 com.android.documentsui
+12-02 12:04:34.146   533  2368 D OomAdjuster: Not killing cached processes
+12-02 12:04:34.603   874   874 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-02 12:04:36.077   874   874 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-02 12:04:36.091   533   624 D ActivityManager: freezing 1968 com.android.traceur
+12-02 12:04:36.185   533   624 D ActivityManager: freezing 1301 com.android.cellbroadcastreceiver.module
+12-02 12:04:36.353   533   624 D ActivityManager: freezing 1987 com.android.imsserviceentitlement
+12-02 12:04:36.382   533   624 D ActivityManager: freezing 1861 com.android.providers.calendar
+12-02 12:04:36.455   533   624 D ActivityManager: freezing 2035 com.android.camera2
+12-02 12:04:36.455  1113  1113 D BatteryUsageBroadcastReceiver: onReceive:android.intent.action.BATTERY_LEVEL_CHANGED
+12-02 12:04:36.456  1113  1113 D BatteryUsageBroadcastReceiver: fetch data because of event: ACTION_BATTERY_LEVEL_CHANGED
+12-02 12:04:36.456   533  2368 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 1000; state: ENABLED
+12-02 12:04:36.457  1113  1113 D BatteryUsageBroadcastReceiver: cancel sendBroadcastToFetchUsageData when broadcastDelay is 2339996ms.
+12-02 12:04:36.526   533   624 D ActivityManager: freezing 2011 com.android.calendar
+12-02 12:04:36.616   533   624 D ActivityManager: freezing 2066 com.android.contacts
+12-02 12:04:36.810   533   624 D ActivityManager: freezing 2155 com.android.dynsystem:dynsystem
+12-02 12:04:36.811   533   624 D ActivityManager: freezing 2106 com.android.localtransport
+12-02 12:04:36.811   533   624 D ActivityManager: freezing 2080 com.android.dynsystem
+12-02 12:04:36.811   533   624 D ActivityManager: freezing 1721 com.android.keychain
+12-02 12:04:37.506   533   624 D ActivityManager: freezing 2146 com.android.messaging
+12-02 12:04:38.394  2724  2724 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-02 12:04:38.395  2724  2724 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-02 12:04:38.397   416   584 W ServiceManagerCppClient: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=2724
+12-02 12:04:38.397   416   584 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (721 us)
+12-02 12:04:38.415   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-02 12:04:38.415  2724  2725 I Gralloc4: mapper 4.x is not supported
+12-02 12:04:38.600     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-02 12:04:38.921   533   624 D ActivityManager: freezing 2265 com.android.rkpdapp
+12-02 12:04:39.000   533   547 W ActivityTaskManager: callingPackage for (uid=2000, pid=2733) has no WPC
+12-02 12:04:39.001   533   547 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10141; state: DISABLED
+12-02 12:04:39.001   533   547 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10141; state: DISABLED
+12-02 12:04:39.002   533   547 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10141; state: DISABLED
+12-02 12:04:39.003   533   547 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10141; state: DISABLED
+12-02 12:04:39.003   533   547 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10141; state: DISABLED
+12-02 12:04:39.003   533   547 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10141; state: DISABLED
+12-02 12:04:39.004   533   547 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10141; state: DISABLED
+12-02 12:04:39.004   533   547 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10141; state: DISABLED
+12-02 12:04:39.004   533   547 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10141; state: DISABLED
+12-02 12:04:39.004   533   547 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10141; state: DISABLED
+12-02 12:04:39.004   533   547 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10141; state: DISABLED
+12-02 12:04:39.005   533   547 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10141; state: DISABLED
+12-02 12:04:39.005   533   547 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10141; state: DISABLED
+12-02 12:04:39.005   533   547 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10141; state: DISABLED
+12-02 12:04:39.005   533   547 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10141; state: DISABLED
+12-02 12:04:39.005   533   547 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10141; state: DISABLED
+12-02 12:04:39.006   533   547 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10141; state: ENABLED
+12-02 12:04:39.008   533   547 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10141; state: ENABLED
+12-02 12:04:39.010   874   909 D KeyguardService: setOccluded(false)
+12-02 12:04:39.010   874   909 D KeyguardViewMediator: setOccluded(false)
+12-02 12:04:39.010   874   874 D KeyguardViewMediator: handleSetOccluded(false)
+12-02 12:04:39.012   874   915 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{nl.student4tech.ravedar/nl.student4tech.ravedar.MainActivity}
+12-02 12:04:39.012   533   547 D CompatibilityChangeReporter: Compat change id reported: 194833441; UID 10141; state: ENABLED
+12-02 12:04:39.012   533   547 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=ravedar://map/... flg=0x10000000 pkg=nl.student4tech.ravedar cmp=nl.student4tech.ravedar/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-02 12:04:39.016  2545  2545 W unknown:BridgelessReact: ReactHost{0}.onHostPause(activity)
+12-02 12:04:39.016  2545  2545 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostPause()
+12-02 12:04:39.018  2545  2545 W unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+12-02 12:04:39.018  2545  2545 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+12-02 12:04:39.084   533  2368 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10141; state: ENABLED
+12-02 12:04:39.085   533  2368 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99000; state: DISABLED
+12-02 12:04:39.086   533   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+12-02 12:04:39.086  1036  1036 I Zygote  : Entering forkRepeatedly native zygote loop
+12-02 12:04:39.089  2545  2545 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10141; state: ENABLED
+12-02 12:04:39.092  1036  1036 D Zygote  : Forked child process 2739
+12-02 12:04:39.096  2739  2739 I ocessService0:0: Using CollectorTypeCC GC.
+12-02 12:04:39.097  2739  2739 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-02 12:04:39.097  2739  2739 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-02 12:04:39.099  2739  2739 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-02 12:04:39.104   533  2368 I ActivityManager: Start proc 2739:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {nl.student4tech.ravedar/org.chromium.content.app.SandboxedProcessService0:0}
+12-02 12:04:39.104   533  2368 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10141; state: DISABLED
+12-02 12:04:39.105   533  2368 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10141; state: DISABLED
+12-02 12:04:39.106   533  2368 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+12-02 12:04:39.110  2739  2739 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99000; state: ENABLED
+12-02 12:04:39.110  2739  2739 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99000; state: ENABLED
+12-02 12:04:39.116  2739  2739 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-02 12:04:39.117   533  1854 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99000. pid: 2739
+12-02 12:04:39.119  2739  2739 W SystemServiceRegistry: No service published for: virtualdevice
+12-02 12:04:39.125  2739  2739 I cr_ChildProcessService: Creating new ChildProcessService pid=2739
+12-02 12:04:39.149   533  1854 D ActivityManager: sync unfroze 2611 com.android.webview:webview_service for 6
+12-02 12:04:39.150   533  1854 D OomAdjuster: Not killing cached processes
+12-02 12:04:39.154  2545  2545 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10141; state: ENABLED
+12-02 12:04:39.340     0     0 E SELinux : avc:  denied  { find } for pid=2739 uid=99000 name=content_capture scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:content_capture_service:s0 tclass=service_manager permissive=0
+12-02 12:04:39.158   533   547 D ConnectivityService: requestNetwork for uid/pid:10141/2545 activeRequest: null callbackRequest: 55 [NetworkRequest [ REQUEST id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-02 12:04:39.159   533   797 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]
+12-02 12:04:39.159   533  2368 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10103; state: DISABLED
+12-02 12:04:39.159   533   797 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]
+12-02 12:04:39.159   533   804 D ConnectivityService: NetReassign [56 : null → 101] [c 0] [a 0] [i 0]
+12-02 12:04:39.159   533   797 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]
+12-02 12:04:39.159   533   797 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: nl.student4tech.ravedar UnderlyingNetworks: Null] ]
+12-02 12:04:39.159   533   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10103; state: ENABLED
+12-02 12:04:39.160   533   804 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 0]
+12-02 12:04:39.167  2545  2545 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-02 12:04:39.167   350   350 D Zygote  : Forked child process 2771
+12-02 12:04:39.167   533   562 I ActivityManager: Start proc 2771:com.android.webview:webview_apk/u0a103 for service {com.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-02 12:04:39.167   533  2368 D AutofillManagerServiceImpl: Reset component for user 0:null
+12-02 12:04:39.168   533   551 D AutofillUI: destroySaveUiUiThread(): already destroyed
+12-02 12:04:39.172  2771  2771 I iew:webview_apk: Using CollectorTypeCC GC.
+12-02 12:04:39.172  2771  2771 W iew:webview_apk: Unexpected CPU variant for x86: x86_64.
+12-02 12:04:39.172  2771  2771 W iew:webview_apk: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-02 12:04:39.175  2771  2771 E iew:webview_apk: Not starting debugger since process cannot load the jdwp agent.
+12-02 12:04:39.179  2545  2758 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-02 12:04:39.179  2545  2758 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-02 12:04:39.180   533   547 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10103; state: DISABLED
+12-02 12:04:39.180   533   547 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10103; state: DISABLED
+12-02 12:04:39.185  2771  2771 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10103; state: ENABLED
+12-02 12:04:39.186  2771  2771 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10103; state: ENABLED
+12-02 12:04:39.187   533  2368 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10103; state: ENABLED
+12-02 12:04:39.188  2771  2771 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10103; state: ENABLED
+12-02 12:04:39.191  2771  2771 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-02 12:04:39.191  2771  2771 D nativeloader: Configuring product-clns-6 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.webview:/product/lib64:/system/product/lib64
+12-02 12:04:39.192  2771  2771 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-02 12:04:39.195  2545  2545 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10141; state: ENABLED
+12-02 12:04:39.196  2771  2771 V GraphicsEnvironment: Currently set values for:
+12-02 12:04:39.196  2771  2771 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-02 12:04:39.196  2771  2771 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-02 12:04:39.196  2771  2771 V GraphicsEnvironment: ANGLE GameManagerService for com.android.webview: false
+12-02 12:04:39.196  2771  2771 V GraphicsEnvironment: com.android.webview is not listed in per-application setting
+12-02 12:04:39.196  2771  2771 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-02 12:04:39.198  2771  2771 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_apk
+12-02 12:04:39.200   533  2368 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10103. pid: 2771
+12-02 12:04:39.204  2739  2765 I cr_LibraryLoader: Successfully loaded native library
+12-02 12:04:39.204  2739  2765 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-02 12:04:39.206  2739  2765 W SystemServiceRegistry: No service published for: uimode
+12-02 12:04:39.221  2545  2768 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-02 12:04:39.240  2545  2569 D EGL_emulation: app_time_stats: avg=3798.77ms min=60.50ms max=22393.79ms count=6
+12-02 12:04:39.270  2771  2771 I cr_LibraryLoader: Successfully loaded native library
+12-02 12:04:39.325   349  2807 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10141 0}
+12-02 12:04:39.326   349  2808 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-02 12:04:39.334   349  2810 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10103 0}
+12-02 12:04:39.335   349  2811 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-02 12:04:39.338   349  2812 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 12:04:39.338   349  2809 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 12:04:39.342   349  2811 I resolv  : res_nsend: used send_dg 67 terrno: 0
+12-02 12:04:39.342   349  2811 I resolv  : doQuery: rcode=0, ancount=1, return value=67
+12-02 12:04:39.343   349  2808 I resolv  : res_nsend: used send_dg 83 terrno: 0
+12-02 12:04:39.343   349  2808 I resolv  : doQuery: rcode=0, ancount=2, return value=83
+12-02 12:04:39.352   349  2812 I resolv  : res_nsend: used send_dg 55 terrno: 0
+12-02 12:04:39.352   349  2812 I resolv  : doQuery: rcode=0, ancount=1, return value=55
+12-02 12:04:39.353  2771  2805 D TrafficStats: tagSocket(76) with statsTag=0xffffffff, statsUid=-1
+12-02 12:04:39.360   533   552 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-02 12:04:39.369   349  2809 I resolv  : res_nsend: used send_dg 59 terrno: 0
+12-02 12:04:39.369   349  2809 I resolv  : doQuery: rcode=0, ancount=2, return value=59
+12-02 12:04:39.478   349  2815 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10141 0}
+12-02 12:04:39.479   349  2816 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-02 12:04:39.481   349  2817 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 12:04:39.496   349  2816 I resolv  : res_nsend: used send_dg 115 terrno: 0
+12-02 12:04:39.498   349  2817 I resolv  : res_nsend: used send_dg 103 terrno: 0
+12-02 12:04:39.498   349  2817 I resolv  : doQuery: rcode=0, ancount=2, return value=103
+12-02 12:04:39.499   349  2816 I resolv  : doQuery: rcode=0, ancount=2, return value=115
+12-02 12:04:39.761   533   624 D ActivityManager: freezing 2406 com.android.statementservice
+12-02 12:04:40.251   533   804 D ConnectivityService: handleLingerComplete for [100 CELLULAR]
+12-02 12:04:40.251   533   804 I ConnectivityService: Update capabilities for net 100 : -FOREGROUND
+12-02 12:04:40.252   349   377 I Netd    : Destroyed 1 sockets for netId 100 permission=1 in 559us
+12-02 12:04:40.256   349   377 I netd    : networkSetPermissionForNetwork(100, 1) <4.47ms>
+12-02 12:04:40.772  2545  2569 D EGL_emulation: app_time_stats: avg=510.58ms min=49.74ms max=874.74ms count=3
+12-02 12:04:40.775  2545  2545 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+12-02 12:04:40.812   349  2819 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10141 0}
+12-02 12:04:40.812   349  2820 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-02 12:04:40.816  2545  2595 I OpenGLRenderer: Davey! duration=875ms; Flags=0, FrameTimelineVsyncId=13694, IntendedVsync=63105254454, Vsync=63105254454, InputEventId=0, HandleInputStart=63106040378, AnimationStart=63106041227, PerformTraversalsStart=63106598923, DrawStart=63106800868, FrameDeadline=63488587772, FrameInterval=63106033602, FrameStartTime=16666666, SyncQueued=63107051506, SyncStart=63446170111, IssueDrawCommandsStart=63446293213, SwapBuffers=64303424582, FrameCompleted=64319601202, DequeueBufferDuration=5810, QueueBufferDuration=6032025, GpuCompleted=64319196408, SwapBuffersCompleted=64319601202, DisplayPresentTime=0, CommandSubmissionCompleted=64303424582, 
+12-02 12:04:40.817   349  2821 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 12:04:41.423  2545  2595 I OpenGLRenderer: Davey! duration=1372ms; Flags=0, FrameTimelineVsyncId=13716, IntendedVsync=63455254440, Vsync=64321921072, InputEventId=0, HandleInputStart=64322866911, AnimationStart=64322867712, PerformTraversalsStart=64357820185, DrawStart=64358024286, FrameDeadline=64421921068, FrameInterval=64322507246, FrameStartTime=16666666, SyncQueued=64358202325, SyncStart=64388410383, IssueDrawCommandsStart=64388479283, SwapBuffers=64821312118, FrameCompleted=64857481982, DequeueBufferDuration=8485, QueueBufferDuration=3285214, GpuCompleted=64857358386, SwapBuffersCompleted=64857481982, DisplayPresentTime=0, CommandSubmissionCompleted=64821312118, 
+12-02 12:04:42.088   874   874 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-02 12:04:42.823   349  2820 E resolv  : send_mdns: timeout
+12-02 12:04:42.823   349  2821 E resolv  : send_mdns: timeout
+12-02 12:04:42.825   349  2820 I resolv  : res_nsend: used send_dg 0 terrno: 62
+12-02 12:04:42.827   349  2820 I resolv  : res_nsend: used send_dg 0 terrno: 62
+12-02 12:04:42.827   349  2820 I resolv  : doQuery: rcode=5, ancount=0, return value=-110
+12-02 12:04:42.827   349  2821 I resolv  : res_nsend: used send_dg 0 terrno: 62
+12-02 12:04:42.829   349  2821 I resolv  : res_nsend: used send_dg 0 terrno: 62
+12-02 12:04:42.829   349  2821 I resolv  : doQuery: rcode=5, ancount=0, return value=-110
+12-02 12:04:43.073   533  2368 D WifiNl80211Manager: Scan result ready event
+12-02 12:04:43.073   533  2368 D WifiNative: Scan result ready event
+12-02 12:04:44.158   533   624 D ActivityManager: freezing 877 com.android.permissioncontroller
+12-02 12:04:44.602   874   874 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-02 12:04:46.466   533   624 D ActivityManager: freezing 1113 com.android.settings
+12-02 12:04:46.613   533   797 E WifiHealthMonitor:  Hit PackageManager exception
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: android.content.pm.PackageManager$NameNotFoundException: No module info for package: com.android.wifi
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at android.app.ApplicationPackageManager.getModuleInfo(ApplicationPackageManager.java:1190)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.getWifiStackVersion(WifiHealthMonitor.java:367)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.extractCurrentSoftwareBuildInfo(WifiHealthMonitor.java:588)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.postBootSwBuildCheck(WifiHealthMonitor.java:523)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.postBootDetectionHandler(WifiHealthMonitor.java:514)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.-$$Nest$mpostBootDetectionHandler(WifiHealthMonitor.java:0)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor$2.onAlarm(WifiHealthMonitor.java:190)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at android.app.AlarmManager$ListenerWrapper.run(AlarmManager.java:375)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at com.android.server.wifi.RunnerHandler.dispatchMessage(RunnerHandler.java:122)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at android.os.Looper.loop(Looper.java:294)
+12-02 12:04:46.613   533   797 E WifiHealthMonitor: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-02 12:04:46.901     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-02 12:04:47.895   349   377 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.08ms>
+12-02 12:04:47.895   349   377 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-02 12:04:47.895   349   377 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.04ms>
+12-02 12:04:47.895   349   377 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-02 12:04:49.036   533   624 D ActivityManager: freezing 1478 android.process.acore
+12-02 12:04:49.036   533   624 D ActivityManager: freezing 1819 android.process.media
+12-02 12:04:49.424   533   624 D ActivityManager: freezing 2771 com.android.webview:webview_apk
+12-02 12:04:51.099   874   874 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-02 12:04:54.603   874   874 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-02 12:04:54.610   874   960 D EGL_emulation: app_time_stats: avg=10149.97ms min=4.57ms max=40289.14ms count=4
+12-02 12:04:58.821   533   856 D ActivityManager: sync unfroze 877 com.android.permissioncontroller for 6
+12-02 12:04:58.822   533   856 D OomAdjuster: Not killing cached processes
+12-02 12:04:58.825   877  2298 I PermissionControllerServiceImpl: Updating user sensitive for user 0
+12-02 12:05:00.033   874   960 D EGL_emulation: app_time_stats: avg=5422.64ms min=5422.64ms max=5422.64ms count=1
+12-02 12:05:03.885   533  1854 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+12-02 12:05:04.604   874   874 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-02 12:05:08.873   533   856 D OomAdjuster: Not killing cached processes
+12-02 12:05:08.897   877   895 W ssioncontroller: Cleared Reference was only reachable from finalizer (only reported once)
+12-02 12:05:09.106  2824  2824 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-02 12:05:09.106  2824  2824 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-02 12:05:09.129   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-02 12:05:09.130  2824  2825 I Gralloc4: mapper 4.x is not supported
+12-02 12:05:09.315     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-02 12:05:13.202  2843  2843 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-02 12:05:13.202  2843  2843 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-02 12:05:13.402     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-02 12:05:13.217   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-02 12:05:13.217  2843  2844 I Gralloc4: mapper 4.x is not supported
+12-02 12:05:14.356     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2847 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-02 12:05:14.374     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2850 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-02 12:05:14.405     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2853 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
