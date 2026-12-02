@@ -11,7 +11,7 @@ import { colors, pairFor } from '../lib/theme';
 import type { RaveEvent } from '../lib/types';
 
 /**
- * Real map without a Google key: Leaflet + OpenStreetMap data with CARTO's dark tiles,
+ * Real map without a Google key: Leaflet + OpenStreetMap tiles (darkened with a CSS filter)
  * inside a WebView. Tapping "View rave" in a pin's popup opens the rave page.
  */
 type Pin = { id: string; lat: number; lng: number; title: string; when: string; where: string; a: string; b: string };
@@ -27,15 +27,17 @@ const html = `<!DOCTYPE html><html><head>
   .t{font-weight:700;font-size:15px;margin-bottom:2px}
   .m{color:#8a84a3;font-size:12px}
   .go{display:inline-block;margin-top:6px;color:${colors.cyan};font-weight:600}
+  /* OpenStreetMap's light tiles turned into a dark map */
+  .dark-tiles{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
   .leaflet-control-attribution{background:rgba(7,6,11,.7)!important;color:#8a84a3}
   .leaflet-control-attribution a{color:#b9b3d1}
   .leaflet-bar a{background:${colors.surface2};color:${colors.text};border-color:#2a2638}
 </style></head><body><div id="map"></div><script>
   var map = L.map('map', { zoomControl: false, attributionControl: true }).setView([52.15, 5.3], 7);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd', maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, className: 'dark-tiles',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   var layer = L.layerGroup().addTo(map), me = null, fitted = false;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
