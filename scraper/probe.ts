@@ -7,6 +7,7 @@ import { extractJsonLdEvents } from '../src/lib/sources/websites';
 
 const UA = 'RAVEDAR-scraper/1.0 (+https://github.com/planetsem/ravedar)';
 
+async function main() {
 for (const url of process.argv.slice(2)) {
   try {
     const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html' }, signal: AbortSignal.timeout(20_000) });
@@ -33,3 +34,6 @@ for (const url of process.argv.slice(2)) {
     console.log(`PROBE ${url} → FAIL ${e instanceof Error ? e.message : e}`);
   }
 }
+}
+
+main();
