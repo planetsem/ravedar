@@ -1,0 +1,22 @@
+name: Probe rave sites
+
+# Manual check of candidate agenda pages before adding them to scraper/sources.json.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Space-separated URLs'
+        required: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y tsx@4 scraper/probe.ts $URLS
+        env:
+          URLS: ${{ inputs.urls }}
