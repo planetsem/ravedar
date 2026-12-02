@@ -28,7 +28,7 @@ const html = `<!DOCTYPE html><html><head>
   .m{color:#8a84a3;font-size:12px}
   .go{display:inline-block;margin-top:6px;color:${colors.cyan};font-weight:600}
   /* OpenStreetMap's light tiles turned into a dark map */
-  .dark-tiles{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
+  .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
   .leaflet-control-attribution{background:rgba(7,6,11,.7)!important;color:#8a84a3}
   .leaflet-control-attribution a{color:#b9b3d1}
   .leaflet-bar a{background:${colors.surface2};color:${colors.text};border-color:#2a2638}
@@ -36,7 +36,7 @@ const html = `<!DOCTYPE html><html><head>
   var map = L.map('map', { zoomControl: false, attributionControl: true }).setView([52.15, 5.3], 7);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, className: 'dark-tiles',
+    maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   var layer = L.layerGroup().addTo(map), me = null, fitted = false;
@@ -72,6 +72,8 @@ const html = `<!DOCTYPE html><html><head>
 export function RaveMap({ events }: { events: RaveEvent[] }) {
   const ref = useRef<WebView>(null);
   const [ready, setReady] = useState(false);
+  // If Android kills the map's WebView process, rebuild the map instead of letting the app crash
+  const [generation, setGeneration] = useState(0);
   const { location } = useApp();
 
   const pins = useMemo<Pin[]>(
@@ -109,6 +111,7 @@ export function RaveMap({ events }: { events: RaveEvent[] }) {
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]}>
       <Web
+        key={generation}
         ref={ref}
         source={{ html, baseUrl: 'https://ravedar.local/' }}
         originWhitelist={['*']}
@@ -116,6 +119,10 @@ export function RaveMap({ events }: { events: RaveEvent[] }) {
         style={{ flex: 1, backgroundColor: colors.bg }}
         setSupportMultipleWindows={false}
         overScrollMode="never"
+        onRenderProcessGone={() => {
+          setReady(false);
+          setGeneration((g) => g + 1);
+        }}
       />
     </View>
   );
