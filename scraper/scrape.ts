@@ -36,6 +36,24 @@ const DANCE_TITLE =
 const NOT_RAVE =
   /\b(band|album|tour|singer|songwriter|concert|in concert|rock|punk|metal|indie|jazz|folk|acoustic|akoestisch|orkest|orchestra|cabaret|comedy|theater|theatre|hip[\s-]?hop|rap|pop|musical|tribute|koor|choir|blues|soul|reggae|country)\b/i;
 
+/** "Muziekcaf&#xE9;" → "Muziekcafé" */
+const decode = (t: string) =>
+  t
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+
+function clean(e: RaveEvent) {
+  e.title = decode(e.title);
+  e.venue = decode(e.venue);
+  e.city = decode(e.city);
+  if (e.address) e.address = decode(e.address);
+  if (e.description) e.description = decode(e.description.replace(/<[^>]+>/g, ' ')).replace(/\s+\n/g, '\n').trim();
+  if (e.organizer) e.organizer = decode(e.organizer);
+  e.lineup = e.lineup.map(decode);
+}
+
 /** For venues that also host concerts: is this a rave / club night? */
 function isRave(e: RaveEvent): boolean {
   if (DANCE_TITLE.test(e.title)) return true;
@@ -95,6 +113,7 @@ async function scrapeSource(src: Source): Promise<{ events: RaveEvent[]; report:
       const fixed = { url: pageUrl, ...raw, startDate: withNlZone(raw.startDate), endDate: withNlZone(raw.endDate), doorTime: withNlZone(raw.doorTime) };
       const e = mapJsonLdEvent(fixed, site);
       if (!e) continue;
+      clean(e);
       if (src.venue && (!e.address || e.city === 'Unknown')) {
         const room = (e.venue ?? '').replace(new RegExp(`^${src.venue}\\s*[-–]?\\s*`, 'i'), '').trim();
         e.venue = room && room !== src.name && room.toLowerCase() !== src.venue.toLowerCase() ? `${src.venue} – ${room}` : src.venue;
