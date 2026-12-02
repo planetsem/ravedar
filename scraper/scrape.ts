@@ -9,7 +9,7 @@
  * Run locally: npx tsx scraper/scrape.ts
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { RAVE_HINT } from '../src/lib/genres';
+
 import { extractJsonLdEvents, mapJsonLdEvent } from '../src/lib/sources/websites';
 import type { RaveEvent } from '../src/lib/types';
 
@@ -29,6 +29,19 @@ type SourceReport = { name: string; url: string; events: number; pages: number; 
 const OUT_DIR = 'out';
 const GEOCACHE = `${OUT_DIR}/geocache.json`;
 const UA = 'RAVEDAR-scraper/1.0 (+https://github.com/planetsem/ravedar)';
+/** Clear rave / club-night words in a title. */
+const DANCE_TITLE =
+  /rave|techno|hardstyle|hardcore(?!\s*punk)|hard\s?bounce|house|trance|dnb|drum\s?(&|and|n)\s?bass|uptempo|gabber|club\s?night|clubnacht|dj[\s-]?set|b2b|all\s?night(er)?|warehouse|afterparty|dubstep/i;
+/** Signs of a concert, comedy or theatre show rather than a rave. */
+const NOT_RAVE =
+  /\b(band|album|tour|singer|songwriter|concert|in concert|rock|punk|metal|indie|jazz|folk|acoustic|akoestisch|orkest|orchestra|cabaret|comedy|theater|theatre|hip[\s-]?hop|rap|pop|musical|tribute|koor|choir|blues|soul|reggae|country)\b/i;
+
+/** For venues that also host concerts: is this a rave / club night? */
+function isRave(e: RaveEvent): boolean {
+  if (DANCE_TITLE.test(e.title)) return true;
+  return !e.genres.includes('Other') && !NOT_RAVE.test(`${e.title} ${e.description ?? ''}`);
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url: string): Promise<{ html: string; url: string }> {
@@ -83,13 +96,14 @@ async function scrapeSource(src: Source): Promise<{ events: RaveEvent[]; report:
       const e = mapJsonLdEvent(fixed, site);
       if (!e) continue;
       if (src.venue && (!e.address || e.city === 'Unknown')) {
-        e.venue = e.venue && e.venue !== src.venue && e.venue !== src.name ? `${src.venue} – ${e.venue}` : src.venue;
+        const room = (e.venue ?? '').replace(new RegExp(`^${src.venue}\\s*[-–]?\\s*`, 'i'), '').trim();
+        e.venue = room && room !== src.name && room.toLowerCase() !== src.venue.toLowerCase() ? `${src.venue} – ${room}` : src.venue;
         e.address = src.address ?? e.address;
         e.city = src.city ?? e.city;
         e.lat = e.lng = null;
       }
       e.organizer = e.organizer === src.name ? src.venue ?? src.name : e.organizer;
-      if (src.danceOnly && e.genres.includes('Other') && !RAVE_HINT.test(`${e.title} ${e.description ?? ''}`)) continue;
+      if (src.danceOnly && !isRave(e)) continue;
       events.push(e);
     }
   };

@@ -4,11 +4,11 @@ import type { Genre } from './types';
 const RULES: [RegExp, Genre][] = [
   [/hard\s?bounce/i, 'Hardbounce'],
   [/uptempo|terror(core)?|speedcore/i, 'Uptempo'],
-  [/hardcore|gabber|frenchcore/i, 'Hardcore'],
+  [/hardcore(?!\s*punk)|gabber|frenchcore/i, 'Hardcore'],
   [/hardstyle|raw\s?style|euphoric/i, 'Hardstyle'],
   [/hard\s?techno|industrial techno|schranz/i, 'Hardtechno'],
   [/tech[\s-]?house/i, 'Tech House'],
-  [/psy|goa|forest/i, 'Psytrance'],
+  [/psy[\s-]?trance|psytrance|\bgoa\b|forest psy|\bpsy\b/i, 'Psytrance'],
   [/trance/i, 'Trance'],
   [/drum\s?(&|and|n)\s?bass|dnb|d&b|jungle|neuro/i, 'Drum & Bass'],
   [/dubstep|riddim|\bbass music\b/i, 'Bass / Dubstep'],
